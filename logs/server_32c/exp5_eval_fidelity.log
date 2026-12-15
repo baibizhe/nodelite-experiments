@@ -1,0 +1,65 @@
+Loaded 8 views: ['async', 'audiobookshelf', 'axios', 'dayjs', 'emotion', 'pdfkit', 'redux-saga', 'ws']
+Mapped candidate tasks per repo: {'async': 233, 'audiobookshelf': 45, 'axios': 130, 'dayjs': 99, 'emotion': 98, 'pdfkit': 404, 'redux-saga': 153, 'ws': 131}
+Running Exp 5 Fidelity on 120 unique tasks x 2 states (buggy + golden) = 240 paired Docker vs NodeLite evals...
+  progress 20/240 | agree_verdict=20/20 (100.0%) elapsed=15.0s
+  progress 40/240 | agree_verdict=38/40 (95.0%) elapsed=24.0s
+  progress 60/240 | agree_verdict=54/60 (90.0%) elapsed=31.8s
+  progress 80/240 | agree_verdict=58/80 (72.5%) elapsed=82.1s
+  progress 100/240 | agree_verdict=74/100 (74.0%) elapsed=127.1s
+  progress 120/240 | agree_verdict=93/120 (77.5%) elapsed=153.3s
+  progress 140/240 | agree_verdict=112/140 (80.0%) elapsed=185.3s
+  progress 160/240 | agree_verdict=132/160 (82.5%) elapsed=211.3s
+  progress 180/240 | agree_verdict=152/180 (84.4%) elapsed=237.5s
+  progress 200/240 | agree_verdict=171/200 (85.5%) elapsed=255.8s
+  progress 220/240 | agree_verdict=189/220 (85.9%) elapsed=266.5s
+  progress 240/240 | agree_verdict=204/240 (85.0%) elapsed=506.1s
+
+=== EXP5_EVAL_FIDELITY_DONE ===
+{
+  "overall": {
+    "total": 240,
+    "Verify_c": 115,
+    "Verify_n": 111,
+    "TP": 111,
+    "TN": 93,
+    "FP": 0,
+    "FN": 4,
+    "Exception_docker": 32,
+    "Exception_nodelite": 32,
+    "verdict_agreement_pct": 85.0,
+    "exact_failure_set_agreement_pct": 97.08,
+    "avg_docker_s": 5.631,
+    "avg_nodelite_s": 4.194
+  },
+  "buggy_only": {
+    "total": 120,
+    "Verify_c": 7,
+    "Verify_n": 6,
+    "TP": 6,
+    "TN": 93,
+    "FP": 0,
+    "FN": 1,
+    "Exception_docker": 20,
+    "Exception_nodelite": 20,
+    "verdict_agreement_pct": 82.5,
+    "exact_failure_set_agreement_pct": 96.67,
+    "avg_docker_s": 7.073,
+    "avg_nodelite_s": 5.611
+  },
+  "golden_only": {
+    "total": 120,
+    "Verify_c": 108,
+    "Verify_n": 105,
+    "TP": 105,
+    "TN": 0,
+    "FP": 0,
+    "FN": 3,
+    "Exception_docker": 12,
+    "Exception_nodelite": 12,
+    "verdict_agreement_pct": 87.5,
+    "exact_failure_set_agreement_pct": 97.5,
+    "avg_docker_s": 4.188,
+    "avg_nodelite_s": 2.778
+  },
+  "verified_rl_tasks": 98
+}

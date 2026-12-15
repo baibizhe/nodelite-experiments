@@ -1,0 +1,18 @@
+=== Exp 2 GRPO RL [docker] model=/data/xingkun/nodelite_icml2027/Qwen2.5-Coder-3B-Instruct steps=12 B=8xG=8 (N=64) train=74 eval=24 ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.42it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.26it/s]
+[docker   step 01/12] R=0.087 res=  7.8% prep= 9.49s agent=266.45s env= 8.65s rew=10.94s upd= 9.7s total=309.5s to=0
+[docker   step 02/12] R=0.061 res=  4.7% prep= 9.86s agent=308.71s env= 5.13s rew=34.41s upd=29.0s total=391.3s to=0
+[docker   step 03/12] R=0.101 res=  9.4% prep= 8.04s agent=252.63s env=87.06s rew=90.33s upd=36.3s total=478.6s to=9
+[docker   step 04/12] R=0.012 res=  0.0% prep= 5.01s agent=311.90s env= 9.14s rew=16.41s upd=17.2s total=364.0s to=0
+[docker   step 05/12] R=0.041 res=  1.6% prep= 8.84s agent=295.25s env= 8.79s rew=15.07s upd=57.3s total=389.6s to=0
+[docker   step 06/12] R=0.090 res=  7.8% prep=11.16s agent=314.36s env=10.72s rew=12.12s upd=39.9s total=393.0s to=0
+[docker   step 07/12] R=0.044 res=  1.6% prep=10.44s agent=262.27s env= 7.71s rew=10.71s upd=40.9s total=336.5s to=0
+[docker   step 08/12] R=0.171 res= 14.1% prep= 5.35s agent=253.43s env=10.73s rew=41.94s upd=63.9s total=379.6s to=0
+[docker   step 09/12] R=0.014 res=  0.0% prep= 4.02s agent=286.12s env=48.34s rew=90.38s upd=28.7s total=461.7s to=9
+[docker   step 10/12] R=0.110 res=  9.4% prep= 7.82s agent=249.03s env=10.98s rew= 9.46s upd=33.9s total=315.5s to=0
+[docker   step 11/12] R=0.087 res=  4.7% prep=10.48s agent=249.77s env= 7.84s rew= 9.76s upd=52.9s total=334.9s to=0
+[docker   step 12/12] R=0.048 res=  3.1% prep= 9.37s agent=262.26s env= 6.00s rew=36.45s upd=56.0s total=374.3s to=0
+Evaluating Trained [docker] model on Official Docker Evaluator...
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+FINAL EVAL [docker] (Docker): Pass@1=4.17% (1/24) | Pass@4=12.5% (3/24)
+=== EXP2_GRPO_DOCKER_DONE ===

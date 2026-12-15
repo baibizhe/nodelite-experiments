@@ -1,0 +1,24 @@
+Evaluating 65 unique real LLM-generated patches in BOTH Official Docker and NodeLite...
+=== EXP5_LLM_PATCH_FIDELITY_DONE ===
+{
+  "Qwen2.5-Coder-3B": {
+    "n_patches": 42,
+    "Verify_c_count": 3,
+    "Verify_c_pct": 7.14,
+    "Verify_n_count": 3,
+    "Verify_n_pct": 7.14,
+    "TN_docker_only": 0,
+    "FP_nodelite_only": 0,
+    "agreement_pct": 100.0
+  },
+  "Qwen2.5-Coder-7B": {
+    "n_patches": 23,
+    "Verify_c_count": 7,
+    "Verify_c_pct": 30.43,
+    "Verify_n_count": 7,
+    "Verify_n_pct": 30.43,
+    "TN_docker_only": 0,
+    "FP_nodelite_only": 0,
+    "agreement_pct": 100.0
+  }
+}

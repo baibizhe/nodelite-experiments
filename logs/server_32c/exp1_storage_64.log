@@ -1,0 +1,104 @@
+=== Exp 1: Pulling & Measuring ALL 64 SWE-smith JS/TS images (11105 tasks) ===
+  pull  1/64 ok=1 cached=True sz=1.35GB axios_1776_axios
+  pull  2/64 ok=2 cached=True sz=1.54GB automattic_1776_mongoose
+  pull  3/64 ok=3 cached=True sz=2.89GB antvis_1776_g6
+  pull  4/64 ok=4 cached=True sz=2.08GB advplyr_1776_audiobookshelf
+  pull  5/64 ok=5 cached=True sz=1.42GB babel_1776_babel
+  pull  6/64 ok=6 cached=True sz=0.70GB ajayyy_1776_sponsorblock
+  pull  7/64 ok=7 cached=True sz=0.46GB balderdashy_1776_sails
+  pull  8/64 ok=8 cached=True sz=1.17GB caolan_1776_async
+  pull  9/64 ok=9 cached=True sz=0.57GB bpampuch_1776_pdfmake
+  pull 10/64 ok=10 cached=True sz=1.29GB bootstrap-vue_1776_bootstrap-vue
+  pull 11/64 ok=11 cached=True sz=4.89GB brianc_1776_node-postgres
+  pull 12/64 ok=12 cached=True sz=4.51GB bluesky-social_1776_social-app
+  pull 13/64 ok=13 cached=True sz=5.32GB coder_1776_code-server
+  pull 14/64 ok=14 cached=True sz=1.78GB enzymejs_1776_enzyme
+  pull 15/64 ok=15 cached=True sz=1.46GB effect-ts_1776_effect
+  pull 16/64 ok=16 cached=True sz=1.58GB directus_1776_directus
+  pull 17/64 ok=17 cached=True sz=2.98GB emotion-js_1776_emotion
+  pull 18/64 ok=18 cached=True sz=1.13GB js
+  pull 19/64 ok=19 cached=True sz=3.38GB foambubble_1776_foam
+  pull 20/64 ok=20 cached=True sz=2.18GB gitbookio_1776_gitbook
+  pull 21/64 ok=21 cached=True sz=4.12GB fuellabs_1776_fuels-ts
+  pull 22/64 ok=22 cached=True sz=1.20GB foliojs_1776_pdfkit
+  pull 23/64 ok=23 cached=True sz=0.91GB humanlayer_1776_12-factor-agents
+  pull 24/64 ok=24 cached=True sz=0.50GB homebridge_1776_homebridge
+  pull 25/64 ok=25 cached=True sz=0.49GB josdejong_1776_mathjs
+  pull 26/64 ok=26 cached=True sz=0.49GB josdejong_1776_jsoneditor
+  pull 27/64 ok=27 cached=True sz=0.52GB jantimon_1776_html-webpack-plugin
+  pull 28/64 ok=28 cached=True sz=0.85GB marko-js_1776_marko
+  pull 29/64 ok=29 cached=True sz=1.36GB iamkun_1776_dayjs
+  pull 30/64 ok=30 cached=True sz=4.13GB jaredpalmer_1776_formik
+  pull 31/64 ok=31 cached=True sz=3.17GB marmelab_1776_react-admin
+  pull 32/64 ok=32 cached=True sz=1.70GB mholt_1776_papaparse
+  pull 33/64 ok=33 cached=True sz=1.59GB necolas_1776_react-native-web
+  pull 34/64 ok=34 cached=True sz=1.05GB mochajs_1776_mocha
+  pull 35/64 ok=35 cached=True sz=2.33GB nativescript_1776_nativescript
+  pull 36/64 ok=36 cached=True sz=0.59GB netflix_1776_falcor
+  pull 37/64 ok=37 cached=True sz=0.71GB nightwatchjs_1776_nightwatch
+  pull 38/64 ok=38 cached=True sz=2.21GB nestjs_1776_nest
+  pull 39/64 ok=39 cached=True sz=1.32GB nock_1776_nock
+  pull 40/64 ok=40 cached=True sz=1.11GB novnc_1776_novnc
+  pull 41/64 ok=41 cached=True sz=0.64GB react-hook-form_1776_react-hook-form
+  pull 42/64 ok=42 cached=True sz=1.48GB reactjs_1776_react-transition-group
+  pull 43/64 ok=43 cached=True sz=1.58GB opencut-app_1776_opencut
+  pull 44/64 ok=44 cached=True sz=3.72GB reactivex_1776_rxjs
+  pull 45/64 ok=45 cached=True sz=3.03GB payloadcms_1776_payload
+  pull 46/64 ok=46 cached=True sz=1.86GB redocly_1776_redoc
+  pull 47/64 ok=47 cached=True sz=0.90GB redux-saga_1776_redux-saga
+  pull 48/64 ok=48 cached=True sz=0.74GB refined-github_1776_refined-github
+  pull 49/64 ok=49 cached=True sz=0.40GB remy_1776_nodemon
+  pull 50/64 ok=50 cached=True sz=1.66GB segmentio_1776_evergreen
+  pull 51/64 ok=51 cached=True sz=3.18GB strapi_1776_strapi
+  pull 52/64 ok=52 cached=True sz=2.49GB sveltejs_1776_svelte
+  pull 53/64 ok=53 cached=True sz=3.28GB tinacms_1776_tinacms
+  pull 54/64 ok=54 cached=True sz=1.48GB shopify_1776_draggable
+  pull 55/64 ok=55 cached=True sz=0.53GB svg_1776_svgo
+  pull 56/64 ok=56 cached=True sz=1.80GB vitejs_1776_vite
+  pull 57/64 ok=57 cached=True sz=5.58GB voideditor_1776_void
+  pull 58/64 ok=58 cached=True sz=2.36GB ueberdosis_1776_tiptap
+  pull 59/64 ok=59 cached=True sz=4.77GB trpc_1776_trpc
+  pull 60/64 ok=60 cached=True sz=0.86GB umijs_1776_qiankun
+  pull 61/64 ok=61 cached=True sz=1.33GB welldone-software_1776_why-did-you-render
+  pull 62/64 ok=62 cached=True sz=1.64GB webpack_1776_webpack
+  pull 63/64 ok=63 cached=True sz=0.40GB websockets_1776_ws
+  pull 64/64 ok=64 cached=False sz=5.80GB microsoft_1776_vscode
+Docker 64-image actual overlay2=104.09GB | virtual_sum=124.49GB | ok=64/64
+  extracted 8/64 views...
+  extracted 16/64 views...
+  extracted 24/64 views...
+  extracted 32/64 views...
+  extracted 40/64 views...
+  extracted 48/64 views...
+  extracted 56/64 views...
+  extracted 64/64 views...
+
+=== EXP1_STORAGE_64_DONE ===
+{
+  "n_profiles_total": 64,
+  "n_profiles_pulled": 64,
+  "n_profiles_extracted": 64,
+  "total_tasks": 11105,
+  "docker_actual_overlay2_gb": 104.09,
+  "docker_virtual_sum_gb": 124.49,
+  "docker_actual_mb_per_task": 9.37,
+  "toolchain_shared_gb": 0.647,
+  "nodelite_views_only_gb": 44.3,
+  "nodelite_sources_gb": 3.55,
+  "nodelite_total_gb": 48.5,
+  "nodelite_mb_per_task": 4.37,
+  "nodelite_pct_of_docker_overlay2": 46.6,
+  "nodelite_pct_of_docker_virtual": 38.96,
+  "minisandbox_js_tars_only_gb": 11.42,
+  "minisandbox_js_total_gb": 15.62,
+  "minisandbox_js_mb_per_task": 1.41,
+  "nm_files_stats": {
+    "count_nonzero": 64,
+    "min": 5743,
+    "p25": 23364,
+    "median": 43447,
+    "mean": 72829,
+    "p75": 114247,
+    "max": 250086
+  }
+}

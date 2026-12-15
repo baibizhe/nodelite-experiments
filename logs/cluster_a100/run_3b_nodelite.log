@@ -1,0 +1,20 @@
+=== Exp 2 GRPO RL [nodelite] model=/data/xingkun/nodelite_icml2027/Qwen2.5-Coder-3B-Instruct steps=12 B=8xG=8 (N=64) train=74 eval=24 ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.19it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.11it/s]
+Evaluating Base model on Official Docker Evaluator...
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+BASE EVAL (Docker): Pass@1=4.17% (1/24) | Pass@4=12.5% (3/24)
+[nodelite step 01/12] R=0.023 res=  1.6% prep= 2.71s agent=308.62s env=10.02s rew=11.78s upd=22.1s total=360.1s to=0
+[nodelite step 02/12] R=0.070 res=  4.7% prep= 3.53s agent=294.45s env= 5.47s rew=34.82s upd=39.1s total=383.0s to=0
+[nodelite step 03/12] R=0.034 res=  1.6% prep= 5.53s agent=213.91s env=50.81s rew=90.33s upd=37.0s total=404.0s to=9
+[nodelite step 04/12] R=0.055 res=  3.1% prep= 4.34s agent=289.02s env=10.76s rew=15.51s upd=53.8s total=378.6s to=0
+[nodelite step 05/12] R=0.077 res=  4.7% prep= 4.87s agent=244.79s env= 8.76s rew=15.09s upd=59.9s total=339.6s to=0
+[nodelite step 06/12] R=0.066 res=  4.7% prep= 3.07s agent=262.07s env=10.59s rew=11.93s upd=57.3s total=349.6s to=0
+[nodelite step 07/12] R=0.062 res=  3.1% prep= 2.51s agent=241.16s env= 9.28s rew=10.73s upd=62.4s total=331.0s to=0
+[nodelite step 08/12] R=0.216 res= 18.8% prep= 4.56s agent=248.24s env=10.96s rew= 9.59s upd=51.1s total=329.9s to=0
+[nodelite step 09/12] R=0.026 res=  0.0% prep= 4.20s agent=233.05s env=90.87s rew=90.38s upd=33.1s total=456.7s to=10
+[nodelite step 10/12] R=0.122 res=  9.4% prep= 2.23s agent=205.97s env=11.35s rew= 9.58s upd=49.2s total=282.5s to=0
+[nodelite step 11/12] R=0.153 res=  7.8% prep= 4.58s agent=139.81s env= 8.46s rew= 8.98s upd=50.3s total=218.5s to=0
+[nodelite step 12/12] R=0.084 res=  4.7% prep= 3.69s agent=196.17s env= 6.15s rew=34.98s upd=52.1s total=298.9s to=0
+Evaluating Trained [nodelite] model on Official Docker Evaluator...
+FINAL EVAL [nodelite] (Docker): Pass@1=4.17% (1/24) | Pass@4=8.33% (2/24)
+=== EXP2_GRPO_NODELITE_DONE ===

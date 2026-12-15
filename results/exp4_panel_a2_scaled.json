@@ -1,0 +1,99 @@
+{
+  "n_tasks_per_seed": 90,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "summary": {
+    "Docker-Warm": {
+      "median_full_s": 383.57,
+      "mean_full_s": 383.21,
+      "median_ttfe_s": 0.24
+    },
+    "P0-R": {
+      "median_full_s": 679.6,
+      "mean_full_s": 680.23,
+      "median_ttfe_s": 10.0
+    },
+    "P2-R": {
+      "median_full_s": 496.97,
+      "mean_full_s": 505.27,
+      "median_ttfe_s": 9.68
+    }
+  },
+  "rows": [
+    {
+      "method": "P0-R",
+      "seed": 101,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 677.04,
+      "ttfe_s": 25.94
+    },
+    {
+      "method": "P2-R",
+      "seed": 101,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 488.4,
+      "ttfe_s": 25.63
+    },
+    {
+      "method": "Docker-Warm",
+      "seed": 101,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 383.57,
+      "ttfe_s": 0.24
+    },
+    {
+      "method": "P0-R",
+      "seed": 202,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 679.6,
+      "ttfe_s": 6.64
+    },
+    {
+      "method": "P2-R",
+      "seed": 202,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 496.97,
+      "ttfe_s": 6.43
+    },
+    {
+      "method": "Docker-Warm",
+      "seed": 202,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 383.57,
+      "ttfe_s": 0.23
+    },
+    {
+      "method": "P0-R",
+      "seed": 303,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 684.04,
+      "ttfe_s": 10.0
+    },
+    {
+      "method": "P2-R",
+      "seed": 303,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 530.44,
+      "ttfe_s": 9.68
+    },
+    {
+      "method": "Docker-Warm",
+      "seed": 303,
+      "n_tasks": 90,
+      "ok": 90,
+      "full_s": 382.5,
+      "ttfe_s": 0.27
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+=== Preparing dayjs & axios views + tarballs on cluster-4090 ===
+  dayjs: files=31114, view=185.4MB, tar.gz=42.8MB
+  axios: files=39760, view=231.3MB, tar.gz=48.7MB
+
+=== Verifying rootless bwrap --overlay write isolation ===
+ROOTLESS_BWRAP_ISOLATION_OK=True (inside_changed=True, lower_intact=True)
+[bwrap-overlay N= 16] ok=16/16 wall=5.09s avg_prep=1.02s max_prep=1.13s avg_test=2.03s avg_clean=0.03s
+[tarball-js    N= 16] ok=16/16 wall=21.85s avg_prep=6.95s max_prep=7.17s avg_unpack=5.83s avg_test=5.76s avg_clean=6.31s
+[bwrap-overlay N= 32] ok=32/32 wall=11.43s avg_prep=6.21s max_prep=6.54s avg_test=2.82s avg_clean=0.14s
+[tarball-js    N= 32] ok=32/32 wall=58.61s avg_prep=8.13s max_prep=13.73s avg_unpack=5.73s avg_test=11.32s avg_clean=30.00s
+[bwrap-overlay N= 64] ok=64/64 wall=15.20s avg_prep=8.42s max_prep=8.72s avg_test=3.35s avg_clean=0.22s
+[tarball-js    N= 64] ok=64/64 wall=188.40s avg_prep=41.32s max_prep=121.60s avg_unpack=36.57s avg_test=13.28s avg_clean=113.36s
+[bwrap-overlay N=128] ok=128/128 wall=28.14s avg_prep=17.03s max_prep=18.22s avg_test=5.38s avg_clean=0.41s
+[tarball-js    N=128] ok=128/128 wall=591.52s avg_prep=114.08s max_prep=298.91s avg_unpack=105.65s avg_test=36.25s avg_clean=373.20s
+[bwrap-overlay N=256] ok=256/256 wall=48.34s avg_prep=27.71s max_prep=29.52s avg_test=9.42s avg_clean=0.62s
+[tarball-js    N=256] FAILED after 1531.70s: [Errno 24] Too many open files
+DONE_4090_ROOTLESS_CONCURRENCY

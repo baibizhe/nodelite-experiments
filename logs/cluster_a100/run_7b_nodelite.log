@@ -1,0 +1,14 @@
+=== Exp 2 GRPO RL [nodelite] model=/data/xingkun/nodelite_icml2027/Qwen2.5-Coder-7B-Instruct steps=6 B=4xG=8 (N=32) train=74 eval=24 ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.10it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.02it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.37it/s]
+Evaluating Base model on Official Docker Evaluator...
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+BASE EVAL (Docker): Pass@1=0.0% (0/24) | Pass@4=16.67% (4/24)
+[nodelite step 01/6] R=0.045 res=  3.1% prep= 1.86s agent=156.81s env= 7.99s rew= 8.40s upd=53.8s total=231.3s to=0
+[nodelite step 02/6] R=0.005 res=  0.0% prep= 1.26s agent=143.90s env= 7.33s rew= 6.86s upd=17.2s total=179.0s to=0
+[nodelite step 03/6] R=0.103 res=  9.4% prep= 1.80s agent=148.63s env= 5.07s rew= 6.96s upd=20.1s total=185.0s to=0
+[nodelite step 04/6] R=0.130 res= 12.5% prep= 2.24s agent=84.15s env= 3.90s rew= 4.23s upd=16.0s total=113.3s to=0
+[nodelite step 05/6] R=0.192 res= 18.8% prep= 2.15s agent=142.69s env= 5.37s rew=32.38s upd= 8.4s total=193.7s to=0
+[nodelite step 06/6] R=0.273 res= 25.0% prep= 2.24s agent=109.04s env= 5.47s rew= 4.03s upd=57.8s total=181.3s to=0
+Evaluating Trained [nodelite] model on Official Docker Evaluator...
+FINAL EVAL [nodelite] (Docker): Pass@1=0.0% (0/24) | Pass@4=20.83% (5/24)
+=== EXP2_GRPO_NODELITE_DONE ===

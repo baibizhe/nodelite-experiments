@@ -1,0 +1,27 @@
+[A2 seed=101 P0-R       ] ok=90/90 full=677.04s ttfe=25.94s
+[A2 seed=101 P2-R       ] ok=90/90 full=488.40s ttfe=25.63s
+[A2 seed=101 Docker-Warm] ok=90/90 full=383.57s ttfe=0.24s
+[A2 seed=202 P0-R       ] ok=90/90 full=679.60s ttfe=6.64s
+[A2 seed=202 P2-R       ] ok=90/90 full=496.97s ttfe=6.43s
+[A2 seed=202 Docker-Warm] ok=90/90 full=383.57s ttfe=0.23s
+[A2 seed=303 P0-R       ] ok=90/90 full=684.04s ttfe=10.00s
+[A2 seed=303 P2-R       ] ok=90/90 full=530.44s ttfe=9.68s
+[A2 seed=303 Docker-Warm] ok=90/90 full=382.50s ttfe=0.27s
+=== EXP4_PANEL_A2_DONE ===
+{
+  "Docker-Warm": {
+    "median_full_s": 383.57,
+    "mean_full_s": 383.21,
+    "median_ttfe_s": 0.24
+  },
+  "P0-R": {
+    "median_full_s": 679.6,
+    "mean_full_s": 680.23,
+    "median_ttfe_s": 10.0
+  },
+  "P2-R": {
+    "median_full_s": 496.97,
+    "mean_full_s": 505.27,
+    "median_ttfe_s": 9.68
+  }
+}

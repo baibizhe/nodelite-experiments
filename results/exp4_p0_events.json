@@ -1,0 +1,1280 @@
+{
+  "method": "P0-R",
+  "repeat": 3,
+  "full_s": 438.069,
+  "ttfe_s": 25.159,
+  "wait_s": 0.0,
+  "view_prepare_sum_s": 305.237,
+  "attach_sum_s": 4.016,
+  "nm_mount_mean_ms": 1.94,
+  "repo_copy_mean_ms": 25.11,
+  "test_sum_s": 119.934,
+  "cleanup_sum_s": 6.974,
+  "attempted": 30,
+  "ref_exact_matches": 29,
+  "view_bytes": 3009304412,
+  "cache_bytes": 1100152554,
+  "events": [
+    {
+      "ts_s": 0.0,
+      "event": "run_start",
+      "method": "P0-R",
+      "repeat": 3
+    },
+    {
+      "ts_s": 0.0,
+      "event": "view_prepare_start",
+      "profile": "iamkun__dayjs.c8a26460",
+      "pm": "npm",
+      "bg": false
+    },
+    {
+      "ts_s": 25.1358,
+      "event": "view_prepare_end",
+      "profile": "iamkun__dayjs.c8a26460",
+      "pm": "npm",
+      "bg": false,
+      "ms": 24992.4,
+      "ok": true,
+      "key": "a76b8030f7d0c211",
+      "bytes": 185546469
+    },
+    {
+      "ts_s": 25.1593,
+      "event": "exec_start",
+      "idx": 0,
+      "profile": "iamkun__dayjs.c8a26460"
+    },
+    {
+      "ts_s": 27.7652,
+      "event": "exec_end",
+      "idx": 0,
+      "profile": "iamkun__dayjs.c8a26460",
+      "ms": 2602.7
+    },
+    {
+      "ts_s": 29.1001,
+      "event": "view_prepare_start",
+      "profile": "axios__axios.ef36347f",
+      "pm": "npm",
+      "bg": false
+    },
+    {
+      "ts_s": 49.9333,
+      "event": "view_prepare_end",
+      "profile": "axios__axios.ef36347f",
+      "pm": "npm",
+      "bg": false,
+      "ms": 20721.2,
+      "ok": true,
+      "key": "f51826c3d9069a69",
+      "bytes": 231313994
+    },
+    {
+      "ts_s": 49.9565,
+      "event": "exec_start",
+      "idx": 1,
+      "profile": "axios__axios.ef36347f"
+    },
+    {
+      "ts_s": 50.1575,
+      "event": "exec_end",
+      "idx": 1,
+      "profile": "axios__axios.ef36347f",
+      "ms": 201.0
+    },
+    {
+      "ts_s": 51.6205,
+      "event": "view_prepare_start",
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "pm": "yarn",
+      "bg": false
+    },
+    {
+      "ts_s": 75.5526,
+      "event": "view_prepare_end",
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "pm": "yarn",
+      "bg": false,
+      "ms": 23810.7,
+      "ok": true,
+      "key": "cf48c059ae8e7646",
+      "bytes": 270380172
+    },
+    {
+      "ts_s": 75.683,
+      "event": "exec_start",
+      "idx": 2,
+      "profile": "redux-saga__redux-saga.a4ace10d"
+    },
+    {
+      "ts_s": 77.9774,
+      "event": "exec_end",
+      "idx": 2,
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "ms": 2294.2
+    },
+    {
+      "ts_s": 78.4294,
+      "event": "view_prepare_start",
+      "profile": "emotion-js__emotion.b882bcba",
+      "pm": "yarn",
+      "bg": false
+    },
+    {
+      "ts_s": 191.3849,
+      "event": "view_prepare_end",
+      "profile": "emotion-js__emotion.b882bcba",
+      "pm": "yarn",
+      "bg": false,
+      "ms": 112433.5,
+      "ok": true,
+      "key": "b7f70d338b81f893",
+      "bytes": 1666309839
+    },
+    {
+      "ts_s": 191.8573,
+      "event": "exec_start",
+      "idx": 3,
+      "profile": "emotion-js__emotion.b882bcba"
+    },
+    {
+      "ts_s": 197.8633,
+      "event": "exec_end",
+      "idx": 3,
+      "profile": "emotion-js__emotion.b882bcba",
+      "ms": 6005.7
+    },
+    {
+      "ts_s": 199.0448,
+      "event": "view_prepare_start",
+      "profile": "caolan__async.23dbf76a",
+      "pm": "npm",
+      "bg": false
+    },
+    {
+      "ts_s": 207.4932,
+      "event": "view_prepare_end",
+      "profile": "caolan__async.23dbf76a",
+      "pm": "npm",
+      "bg": false,
+      "ms": 8389.0,
+      "ok": true,
+      "key": "8161307e62f362c9",
+      "bytes": 79808146
+    },
+    {
+      "ts_s": 207.5211,
+      "event": "exec_start",
+      "idx": 4,
+      "profile": "caolan__async.23dbf76a"
+    },
+    {
+      "ts_s": 209.5194,
+      "event": "exec_end",
+      "idx": 4,
+      "profile": "caolan__async.23dbf76a",
+      "ms": 1998.2
+    },
+    {
+      "ts_s": 210.3725,
+      "event": "exec_start",
+      "idx": 5,
+      "profile": "redux-saga__redux-saga.a4ace10d"
+    },
+    {
+      "ts_s": 227.5094,
+      "event": "exec_end",
+      "idx": 5,
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "ms": 17136.7
+    },
+    {
+      "ts_s": 227.565,
+      "event": "exec_start",
+      "idx": 6,
+      "profile": "iamkun__dayjs.c8a26460"
+    },
+    {
+      "ts_s": 229.7965,
+      "event": "exec_end",
+      "idx": 6,
+      "profile": "iamkun__dayjs.c8a26460",
+      "ms": 2229.4
+    },
+    {
+      "ts_s": 229.9229,
+      "event": "exec_start",
+      "idx": 7,
+      "profile": "redux-saga__redux-saga.a4ace10d"
+    },
+    {
+      "ts_s": 231.9637,
+      "event": "exec_end",
+      "idx": 7,
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "ms": 2040.6
+    },
+    {
+      "ts_s": 232.0217,
+      "event": "exec_start",
+      "idx": 8,
+      "profile": "iamkun__dayjs.c8a26460"
+    },
+    {
+      "ts_s": 234.3922,
+      "event": "exec_end",
+      "idx": 8,
+      "profile": "iamkun__dayjs.c8a26460",
+      "ms": 2367.9
+    },
+    {
+      "ts_s": 234.7812,
+      "event": "exec_start",
+      "idx": 9,
+      "profile": "emotion-js__emotion.b882bcba"
+    },
+    {
+      "ts_s": 239.7945,
+      "event": "exec_end",
+      "idx": 9,
+      "profile": "emotion-js__emotion.b882bcba",
+      "ms": 5013.1
+    },
+    {
+      "ts_s": 239.8674,
+      "event": "view_prepare_start",
+      "profile": "foliojs__pdfkit.d0108157",
+      "pm": "yarn",
+      "bg": false
+    },
+    {
+      "ts_s": 248.9694,
+      "event": "view_prepare_end",
+      "profile": "foliojs__pdfkit.d0108157",
+      "pm": "yarn",
+      "bg": false,
+      "ms": 9009.6,
+      "ok": true,
+      "key": "4c81d500a28f7915",
+      "bytes": 173325839
+    },
+    {
+      "ts_s": 248.9948,
+      "event": "exec_start",
+      "idx": 10,
+      "profile": "foliojs__pdfkit.d0108157"
+    },
+    {
+      "ts_s": 251.4603,
+      "event": "exec_end",
+      "idx": 10,
+      "profile": "foliojs__pdfkit.d0108157",
+      "ms": 2465.2
+    },
+    {
+      "ts_s": 252.1092,
+      "event": "exec_start",
+      "idx": 11,
+      "profile": "caolan__async.23dbf76a"
+    },
+    {
+      "ts_s": 254.0245,
+      "event": "exec_end",
+      "idx": 11,
+      "profile": "caolan__async.23dbf76a",
+      "ms": 1915.1
+    },
+    {
+      "ts_s": 254.4195,
+      "event": "exec_start",
+      "idx": 12,
+      "profile": "emotion-js__emotion.b882bcba"
+    },
+    {
+      "ts_s": 259.4302,
+      "event": "exec_end",
+      "idx": 12,
+      "profile": "emotion-js__emotion.b882bcba",
+      "ms": 5010.3
+    },
+    {
+      "ts_s": 259.4977,
+      "event": "view_prepare_start",
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "pm": "npm",
+      "bg": false
+    },
+    {
+      "ts_s": 360.342,
+      "event": "view_prepare_end",
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "pm": "npm",
+      "bg": false,
+      "ms": 100086.1,
+      "ok": true,
+      "key": "962de16d038a3d65",
+      "bytes": 357005548
+    },
+    {
+      "ts_s": 360.8753,
+      "event": "exec_start",
+      "idx": 13,
+      "profile": "advplyr__audiobookshelf.626596b1"
+    },
+    {
+      "ts_s": 361.2291,
+      "event": "exec_end",
+      "idx": 13,
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "ms": 353.6
+    },
+    {
+      "ts_s": 361.2886,
+      "event": "view_prepare_start",
+      "profile": "websockets__ws.726c3732",
+      "pm": "npm",
+      "bg": false
+    },
+    {
+      "ts_s": 367.1015,
+      "event": "view_prepare_end",
+      "profile": "websockets__ws.726c3732",
+      "pm": "npm",
+      "bg": false,
+      "ms": 5794.8,
+      "ok": true,
+      "key": "3ffaa376c751e475",
+      "bytes": 45500205
+    },
+    {
+      "ts_s": 367.1102,
+      "event": "exec_start",
+      "idx": 14,
+      "profile": "websockets__ws.726c3732"
+    },
+    {
+      "ts_s": 367.3188,
+      "event": "exec_end",
+      "idx": 14,
+      "profile": "websockets__ws.726c3732",
+      "ms": 208.5
+    },
+    {
+      "ts_s": 368.0694,
+      "event": "exec_start",
+      "idx": 15,
+      "profile": "emotion-js__emotion.b882bcba"
+    },
+    {
+      "ts_s": 373.1173,
+      "event": "exec_end",
+      "idx": 15,
+      "profile": "emotion-js__emotion.b882bcba",
+      "ms": 5047.7
+    },
+    {
+      "ts_s": 373.1949,
+      "event": "exec_start",
+      "idx": 16,
+      "profile": "websockets__ws.726c3732"
+    },
+    {
+      "ts_s": 374.6334,
+      "event": "exec_end",
+      "idx": 16,
+      "profile": "websockets__ws.726c3732",
+      "ms": 1437.7
+    },
+    {
+      "ts_s": 375.03,
+      "event": "exec_start",
+      "idx": 17,
+      "profile": "advplyr__audiobookshelf.626596b1"
+    },
+    {
+      "ts_s": 375.3794,
+      "event": "exec_end",
+      "idx": 17,
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "ms": 349.3
+    },
+    {
+      "ts_s": 375.45,
+      "event": "exec_start",
+      "idx": 18,
+      "profile": "axios__axios.ef36347f"
+    },
+    {
+      "ts_s": 375.6893,
+      "event": "exec_end",
+      "idx": 18,
+      "profile": "axios__axios.ef36347f",
+      "ms": 239.0
+    },
+    {
+      "ts_s": 375.7308,
+      "event": "exec_start",
+      "idx": 19,
+      "profile": "foliojs__pdfkit.d0108157"
+    },
+    {
+      "ts_s": 378.161,
+      "event": "exec_end",
+      "idx": 19,
+      "profile": "foliojs__pdfkit.d0108157",
+      "ms": 2430.0
+    },
+    {
+      "ts_s": 378.2202,
+      "event": "exec_start",
+      "idx": 20,
+      "profile": "iamkun__dayjs.c8a26460"
+    },
+    {
+      "ts_s": 380.8028,
+      "event": "exec_end",
+      "idx": 20,
+      "profile": "iamkun__dayjs.c8a26460",
+      "ms": 2579.3
+    },
+    {
+      "ts_s": 380.8478,
+      "event": "exec_start",
+      "idx": 21,
+      "profile": "foliojs__pdfkit.d0108157"
+    },
+    {
+      "ts_s": 383.1973,
+      "event": "exec_end",
+      "idx": 21,
+      "profile": "foliojs__pdfkit.d0108157",
+      "ms": 2349.3
+    },
+    {
+      "ts_s": 383.2445,
+      "event": "exec_start",
+      "idx": 22,
+      "profile": "websockets__ws.726c3732"
+    },
+    {
+      "ts_s": 383.4743,
+      "event": "exec_end",
+      "idx": 22,
+      "profile": "websockets__ws.726c3732",
+      "ms": 229.6
+    },
+    {
+      "ts_s": 383.4918,
+      "event": "exec_start",
+      "idx": 23,
+      "profile": "websockets__ws.726c3732"
+    },
+    {
+      "ts_s": 383.7645,
+      "event": "exec_end",
+      "idx": 23,
+      "profile": "websockets__ws.726c3732",
+      "ms": 272.4
+    },
+    {
+      "ts_s": 383.7943,
+      "event": "exec_start",
+      "idx": 24,
+      "profile": "axios__axios.ef36347f"
+    },
+    {
+      "ts_s": 431.2379,
+      "event": "exec_end",
+      "idx": 24,
+      "profile": "axios__axios.ef36347f",
+      "ms": 47443.0
+    },
+    {
+      "ts_s": 431.2731,
+      "event": "exec_start",
+      "idx": 25,
+      "profile": "foliojs__pdfkit.d0108157"
+    },
+    {
+      "ts_s": 433.8149,
+      "event": "exec_end",
+      "idx": 25,
+      "profile": "foliojs__pdfkit.d0108157",
+      "ms": 2541.5
+    },
+    {
+      "ts_s": 433.9538,
+      "event": "exec_start",
+      "idx": 26,
+      "profile": "redux-saga__redux-saga.a4ace10d"
+    },
+    {
+      "ts_s": 436.2032,
+      "event": "exec_end",
+      "idx": 26,
+      "profile": "redux-saga__redux-saga.a4ace10d",
+      "ms": 2249.1
+    },
+    {
+      "ts_s": 436.2616,
+      "event": "exec_start",
+      "idx": 27,
+      "profile": "axios__axios.ef36347f"
+    },
+    {
+      "ts_s": 436.4612,
+      "event": "exec_end",
+      "idx": 27,
+      "profile": "axios__axios.ef36347f",
+      "ms": 199.5
+    },
+    {
+      "ts_s": 436.8591,
+      "event": "exec_start",
+      "idx": 28,
+      "profile": "advplyr__audiobookshelf.626596b1"
+    },
+    {
+      "ts_s": 437.2205,
+      "event": "exec_end",
+      "idx": 28,
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "ms": 361.4
+    },
+    {
+      "ts_s": 437.6533,
+      "event": "exec_start",
+      "idx": 29,
+      "profile": "advplyr__audiobookshelf.626596b1"
+    },
+    {
+      "ts_s": 438.0172,
+      "event": "exec_end",
+      "idx": 29,
+      "profile": "advplyr__audiobookshelf.626596b1",
+      "ms": 363.7
+    },
+    {
+      "ts_s": 438.0693,
+      "event": "run_end",
+      "full_s": 438.0693
+    }
+  ],
+  "records": [
+    {
+      "index": 0,
+      "task_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "profile_id": "swesmith/iamkun__dayjs.c8a26460",
+      "safe_profile_id": "iamkun__dayjs.c8a26460",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 21.61,
+      "repo_copy_ms": 19.69,
+      "nm_mount_ms": 1.71,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 2602.68,
+      "cleanup_ms": 1334.84,
+      "rc": 1,
+      "passes": 44,
+      "n_fails": 2,
+      "fails": [
+        "UTC Offset get utc offset with a negative valid string value, format: HH:mm",
+        "UTC Offset get utc offset with a negative valid string value, format: HHmm"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 25.1593,
+      "finished_s": 29.1
+    },
+    {
+      "index": 1,
+      "task_id": "axios__axios.ef36347f.func_pm_op_break_chains__s1nfrrub",
+      "profile_id": "swesmith/axios__axios.ef36347f",
+      "safe_profile_id": "axios__axios.ef36347f",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 21.39,
+      "repo_copy_ms": 13.86,
+      "nm_mount_ms": 1.79,
+      "overlay_restore_ms": 5.62,
+      "test_ms": 200.96,
+      "cleanup_ms": 1462.91,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 1,
+      "fails": [
+        "helpers::parseProtocol should parse protocol part if it exists"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 49.9565,
+      "finished_s": 51.6204
+    },
+    {
+      "index": 2,
+      "task_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__u40ziouc",
+      "profile_id": "swesmith/redux-saga__redux-saga.a4ace10d",
+      "safe_profile_id": "redux-saga__redux-saga.a4ace10d",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 128.51,
+      "repo_copy_ms": 23.55,
+      "nm_mount_ms": 1.71,
+      "overlay_restore_ms": 103.14,
+      "test_ms": 2294.17,
+      "cleanup_ms": 451.97,
+      "rc": 1,
+      "passes": 8,
+      "n_fails": 1,
+      "fails": [
+        "joining multiple tasks"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 75.683,
+      "finished_s": 78.4294
+    },
+    {
+      "index": 3,
+      "task_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__tsrbgi8f",
+      "profile_id": "swesmith/emotion-js__emotion.b882bcba",
+      "safe_profile_id": "emotion-js__emotion.b882bcba",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 469.69,
+      "repo_copy_ms": 44.18,
+      "nm_mount_ms": 1.85,
+      "overlay_restore_ms": 423.51,
+      "test_ms": 6005.67,
+      "cleanup_ms": 1181.43,
+      "rc": 1,
+      "passes": 14,
+      "n_fails": 4,
+      "fails": [
+        "toHaveStyleRule matches styles on the focus, hover targets",
+        "toHaveStyleRule matches styles on the nested component or html element",
+        "toHaveStyleRule matches target styles by regex",
+        "toHaveStyleRule matches styles with target and media options"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 191.8573,
+      "finished_s": 199.0447
+    },
+    {
+      "index": 4,
+      "task_id": "caolan__async.23dbf76a.func_pm_remove_assign__l9rab472",
+      "profile_id": "swesmith/caolan__async.23dbf76a",
+      "safe_profile_id": "caolan__async.23dbf76a",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 25.97,
+      "repo_copy_ms": 24.07,
+      "nm_mount_ms": 1.74,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 1998.22,
+      "cleanup_ms": 747.6,
+      "rc": 1,
+      "passes": 14,
+      "n_fails": 1,
+      "fails": [
+        "retry should not require a callback"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 207.5211,
+      "finished_s": 210.267
+    },
+    {
+      "index": 5,
+      "task_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__olg7yj1o",
+      "profile_id": "swesmith/redux-saga__redux-saga.a4ace10d",
+      "safe_profile_id": "redux-saga__redux-saga.a4ace10d",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 103.43,
+      "repo_copy_ms": 23.3,
+      "nm_mount_ms": 1.82,
+      "overlay_restore_ms": 78.18,
+      "test_ms": 17136.72,
+      "cleanup_ms": 31.54,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 3,
+      "fails": [
+        "effectMiddlewares - single",
+        "effectMiddlewares - multiple",
+        "effectMiddlewares - nested task"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 210.3725,
+      "finished_s": 227.541
+    },
+    {
+      "index": 6,
+      "task_id": "iamkun__dayjs.c8a26460.func_pm_arg_swap__6hisryjb",
+      "profile_id": "swesmith/iamkun__dayjs.c8a26460",
+      "safe_profile_id": "iamkun__dayjs.c8a26460",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 22.05,
+      "repo_copy_ms": 20.23,
+      "nm_mount_ms": 1.64,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 2229.37,
+      "cleanup_ms": 22.07,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 1,
+      "fails": [
+        "Serbian cyrillic locale relative time in past and future"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 227.565,
+      "finished_s": 229.8186
+    },
+    {
+      "index": 7,
+      "task_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_change_const__mpwmnwh5",
+      "profile_id": "swesmith/redux-saga__redux-saga.a4ace10d",
+      "safe_profile_id": "redux-saga__redux-saga.a4ace10d",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 102.47,
+      "repo_copy_ms": 23.58,
+      "nm_mount_ms": 1.7,
+      "overlay_restore_ms": 77.05,
+      "test_ms": 2040.57,
+      "cleanup_ms": 33.95,
+      "rc": 1,
+      "passes": 1,
+      "n_fails": 2,
+      "fails": [
+        "effectMiddlewares - single",
+        "effectMiddlewares - nested task"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 229.9229,
+      "finished_s": 231.9977
+    },
+    {
+      "index": 8,
+      "task_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__yuewbuu5",
+      "profile_id": "swesmith/iamkun__dayjs.c8a26460",
+      "safe_profile_id": "iamkun__dayjs.c8a26460",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 22.03,
+      "repo_copy_ms": 20.22,
+      "nm_mount_ms": 1.65,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 2367.91,
+      "cleanup_ms": 22.32,
+      "rc": 1,
+      "passes": 4,
+      "n_fails": 2,
+      "fails": [
+        "Add Time days (DST)",
+        "Diff (DST)"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 232.0217,
+      "finished_s": 234.4146
+    },
+    {
+      "index": 9,
+      "task_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__63f0sbfq",
+      "profile_id": "swesmith/emotion-js__emotion.b882bcba",
+      "safe_profile_id": "emotion-js__emotion.b882bcba",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 364.6,
+      "repo_copy_ms": 45.64,
+      "nm_mount_ms": 1.69,
+      "overlay_restore_ms": 317.16,
+      "test_ms": 5013.06,
+      "cleanup_ms": 72.79,
+      "rc": 1,
+      "passes": 16,
+      "n_fails": 2,
+      "fails": [
+        "toHaveStyleRule matches proper style for css",
+        "toHaveStyleRule matches styles for a component used as selector"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 234.7812,
+      "finished_s": 239.8674
+    },
+    {
+      "index": 10,
+      "task_id": "foliojs__pdfkit.d0108157.func_pm_remove_cond__zzmbphiq",
+      "profile_id": "swesmith/foliojs__pdfkit.d0108157",
+      "safe_profile_id": "foliojs__pdfkit.d0108157",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 23.31,
+      "repo_copy_ms": 17.95,
+      "nm_mount_ms": 1.76,
+      "overlay_restore_ms": 3.46,
+      "test_ms": 2465.23,
+      "cleanup_ms": 620.31,
+      "rc": 1,
+      "passes": 14,
+      "n_fails": 1,
+      "fails": [
+        "Markings accessible document identified as accessible"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 248.9948,
+      "finished_s": 252.0806
+    },
+    {
+      "index": 11,
+      "task_id": "caolan__async.23dbf76a.func_pm_op_change_const__vvd4d1op",
+      "profile_id": "swesmith/caolan__async.23dbf76a",
+      "safe_profile_id": "caolan__async.23dbf76a",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 26.56,
+      "repo_copy_ms": 24.63,
+      "nm_mount_ms": 1.77,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 1915.12,
+      "cleanup_ms": 24.96,
+      "rc": 1,
+      "passes": 24,
+      "n_fails": 1,
+      "fails": [
+        "auto auto results"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 252.1092,
+      "finished_s": 254.0495
+    },
+    {
+      "index": 12,
+      "task_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "profile_id": "swesmith/emotion-js__emotion.b882bcba",
+      "safe_profile_id": "emotion-js__emotion.b882bcba",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 367.81,
+      "repo_copy_ms": 46.53,
+      "nm_mount_ms": 1.7,
+      "overlay_restore_ms": 319.46,
+      "test_ms": 5010.31,
+      "cleanup_ms": 67.43,
+      "rc": 1,
+      "passes": 47,
+      "n_fails": 1,
+      "fails": [
+        "enzyme with prop containing css element in fragment"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 254.4195,
+      "finished_s": 259.4977
+    },
+    {
+      "index": 13,
+      "task_id": "advplyr__audiobookshelf.626596b1.func_pm_remove_cond__nzdn0d6q",
+      "profile_id": "swesmith/advplyr__audiobookshelf.626596b1",
+      "safe_profile_id": "advplyr__audiobookshelf.626596b1",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 531.25,
+      "repo_copy_ms": 50.45,
+      "nm_mount_ms": 3.52,
+      "overlay_restore_ms": 477.13,
+      "test_ms": 353.61,
+      "cleanup_ms": 59.48,
+      "rc": 1,
+      "passes": 15,
+      "n_fails": 1,
+      "fails": [
+        "Logger setLogLevel should change the log level and log the new level"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 360.8753,
+      "finished_s": 361.2886
+    },
+    {
+      "index": 14,
+      "task_id": "websockets__ws.726c3732.func_pm_remove_cond__juu420kd",
+      "profile_id": "swesmith/websockets__ws.726c3732",
+      "safe_profile_id": "websockets__ws.726c3732",
+      "view_hit": false,
+      "ready": true,
+      "attach_ms": 6.59,
+      "repo_copy_ms": 4.8,
+      "nm_mount_ms": 1.63,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 208.5,
+      "cleanup_ms": 383.52,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 1,
+      "fails": [
+        "bufferUtil concat never returns uninitialized data"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 367.1102,
+      "finished_s": 367.7023
+    },
+    {
+      "index": 15,
+      "task_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__pj0bxo8q",
+      "profile_id": "swesmith/emotion-js__emotion.b882bcba",
+      "safe_profile_id": "emotion-js__emotion.b882bcba",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 364.92,
+      "repo_copy_ms": 45.33,
+      "nm_mount_ms": 1.76,
+      "overlay_restore_ms": 317.68,
+      "test_ms": 5047.69,
+      "cleanup_ms": 68.99,
+      "rc": 1,
+      "passes": 15,
+      "n_fails": 3,
+      "fails": [
+        "toHaveStyleRule enzyme supports enzyme `mount` method",
+        "toHaveStyleRule enzyme supports enzyme `shallow` method",
+        "toHaveStyleRule enzyme supports styled components"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 368.0694,
+      "finished_s": 373.1864
+    },
+    {
+      "index": 16,
+      "task_id": "websockets__ws.726c3732.func_pm_ctrl_invert_if__xfxyos1y",
+      "profile_id": "swesmith/websockets__ws.726c3732",
+      "safe_profile_id": "websockets__ws.726c3732",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 6.52,
+      "repo_copy_ms": 4.61,
+      "nm_mount_ms": 1.73,
+      "overlay_restore_ms": 0.03,
+      "test_ms": 1437.66,
+      "cleanup_ms": 11.78,
+      "rc": 1,
+      "passes": 184,
+      "n_fails": 1,
+      "fails": [
+        "WebSocket WHATWG API emulation supports the `addEventListener` method"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 373.1949,
+      "finished_s": 374.6452
+    },
+    {
+      "index": 17,
+      "task_id": "advplyr__audiobookshelf.626596b1.func_pm_remove_loop__s7cqke8r",
+      "profile_id": "swesmith/advplyr__audiobookshelf.626596b1",
+      "safe_profile_id": "advplyr__audiobookshelf.626596b1",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 382.71,
+      "repo_copy_ms": 50.92,
+      "nm_mount_ms": 3.21,
+      "overlay_restore_ms": 328.47,
+      "test_ms": 349.33,
+      "cleanup_ms": 48.62,
+      "rc": 1,
+      "passes": 15,
+      "n_fails": 1,
+      "fails": [
+        "Logger setLogLevel should change the log level and log the new level"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 375.03,
+      "finished_s": 375.4281
+    },
+    {
+      "index": 18,
+      "task_id": "axios__axios.ef36347f.func_pm_op_flip__xpvglp2e",
+      "profile_id": "swesmith/axios__axios.ef36347f",
+      "safe_profile_id": "axios__axios.ef36347f",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 19.82,
+      "repo_copy_ms": 14.23,
+      "nm_mount_ms": 1.59,
+      "overlay_restore_ms": 3.88,
+      "test_ms": 239.01,
+      "cleanup_ms": 19.08,
+      "rc": 1,
+      "passes": 36,
+      "n_fails": 1,
+      "fails": [
+        "AxiosHeaders normalize() should support auto-formatting"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 375.45,
+      "finished_s": 375.7084
+    },
+    {
+      "index": 19,
+      "task_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__9f6pmdmf",
+      "profile_id": "swesmith/foliojs__pdfkit.d0108157",
+      "safe_profile_id": "foliojs__pdfkit.d0108157",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 20.43,
+      "repo_copy_ms": 17.18,
+      "nm_mount_ms": 1.68,
+      "overlay_restore_ms": 1.43,
+      "test_ms": 2429.96,
+      "cleanup_ms": 34.91,
+      "rc": 1,
+      "passes": 14,
+      "n_fails": 1,
+      "fails": [
+        "Markings accessible document identified as accessible"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 375.7307,
+      "finished_s": 378.1959
+    },
+    {
+      "index": 20,
+      "task_id": "iamkun__dayjs.c8a26460.func_pm_ternary_swap__t0v6jked",
+      "profile_id": "swesmith/iamkun__dayjs.c8a26460",
+      "safe_profile_id": "iamkun__dayjs.c8a26460",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 22.2,
+      "repo_copy_ms": 20.26,
+      "nm_mount_ms": 1.75,
+      "overlay_restore_ms": 0.05,
+      "test_ms": 2579.28,
+      "cleanup_ms": 22.54,
+      "rc": 1,
+      "passes": 42,
+      "n_fails": 4,
+      "fails": [
+        "UTC Offset get utc offset with a negative valid string value, format: HH:mm",
+        "UTC Offset get utc offset with a positive valid string value, format: HH:mm",
+        "UTC Offset get utc offset with a negative valid string value, format: HHmm",
+        "UTC Offset get utc offset with a positive valid string value, format: HHmm"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 378.2202,
+      "finished_s": 380.8253
+    },
+    {
+      "index": 21,
+      "task_id": "foliojs__pdfkit.d0108157.func_pm_op_break_chains__bfbsu48h",
+      "profile_id": "swesmith/foliojs__pdfkit.d0108157",
+      "safe_profile_id": "foliojs__pdfkit.d0108157",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 20.51,
+      "repo_copy_ms": 17.35,
+      "nm_mount_ms": 1.7,
+      "overlay_restore_ms": 1.31,
+      "test_ms": 2349.34,
+      "cleanup_ms": 38.64,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 1,
+      "fails": [
+        "Gradient Multiple stops"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 380.8478,
+      "finished_s": 383.236
+    },
+    {
+      "index": 22,
+      "task_id": "websockets__ws.726c3732.func_pm_op_flip__ibar295b",
+      "profile_id": "swesmith/websockets__ws.726c3732",
+      "safe_profile_id": "websockets__ws.726c3732",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 6.4,
+      "repo_copy_ms": 4.55,
+      "nm_mount_ms": 1.67,
+      "overlay_restore_ms": 0.06,
+      "test_ms": 229.58,
+      "cleanup_ms": 9.09,
+      "rc": 1,
+      "passes": 19,
+      "n_fails": 1,
+      "fails": [
+        "Sender #send compresses data if compress option is enabled"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 383.2445,
+      "finished_s": 383.4834
+    },
+    {
+      "index": 23,
+      "task_id": "websockets__ws.726c3732.func_pm_op_change_const__4vv4jbja",
+      "profile_id": "swesmith/websockets__ws.726c3732",
+      "safe_profile_id": "websockets__ws.726c3732",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 6.42,
+      "repo_copy_ms": 4.66,
+      "nm_mount_ms": 1.56,
+      "overlay_restore_ms": 0.04,
+      "test_ms": 272.37,
+      "cleanup_ms": 7.9,
+      "rc": 1,
+      "passes": 51,
+      "n_fails": 1,
+      "fails": [
+        "Receiver emits an error if the sum of fragment lengths exceeds `maxPayload`"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 383.4918,
+      "finished_s": 383.7724
+    },
+    {
+      "index": 24,
+      "task_id": "axios__axios.ef36347f.func_pm_remove_ternary__mjf5cz7g",
+      "profile_id": "swesmith/axios__axios.ef36347f",
+      "safe_profile_id": "axios__axios.ef36347f",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 19.94,
+      "repo_copy_ms": 14.07,
+      "nm_mount_ms": 1.72,
+      "overlay_restore_ms": 4.02,
+      "test_ms": 47443.02,
+      "cleanup_ms": 12.53,
+      "rc": 3,
+      "passes": 110,
+      "n_fails": 3,
+      "fails": [
+        "supports http with nodejs should respect formSerializer config",
+        "supports http with nodejs FormData toFormData helper should properly serialize nested objects for parsing with multer.js (express.js)",
+        "supports http with nodejs URLEncoded Form should post object data as url-encoded form if content-type is application/x-www-form-urlencoded"
+      ],
+      "ref_exact_match": false,
+      "exec_start_s": 383.7943,
+      "finished_s": 431.2505
+    },
+    {
+      "index": 25,
+      "task_id": "foliojs__pdfkit.d0108157.func_pm_op_change__buk9ibhx",
+      "profile_id": "swesmith/foliojs__pdfkit.d0108157",
+      "safe_profile_id": "foliojs__pdfkit.d0108157",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 20.55,
+      "repo_copy_ms": 17.43,
+      "nm_mount_ms": 1.63,
+      "overlay_restore_ms": 1.36,
+      "test_ms": 2541.46,
+      "cleanup_ms": 32.84,
+      "rc": 1,
+      "passes": 12,
+      "n_fails": 4,
+      "fails": [
+        "PNGImage Pallete",
+        "PNGImage Pallete indexed transparency 8bit",
+        "PNGImage Pallete indexed transparency 1bit",
+        "PNGImage Interlaced pallete"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 431.2731,
+      "finished_s": 433.8477
+    },
+    {
+      "index": 26,
+      "task_id": "redux-saga__redux-saga.a4ace10d.func_pm_arg_swap__xcuqxp1w",
+      "profile_id": "swesmith/redux-saga__redux-saga.a4ace10d",
+      "safe_profile_id": "redux-saga__redux-saga.a4ace10d",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 103.9,
+      "repo_copy_ms": 24.47,
+      "nm_mount_ms": 1.69,
+      "overlay_restore_ms": 77.6,
+      "test_ms": 2249.08,
+      "cleanup_ms": 35.92,
+      "rc": 1,
+      "passes": 6,
+      "n_fails": 3,
+      "fails": [
+        "saga async put's response handling",
+        "saga error putResolve's response handling",
+        "puts emitted while dispatching saga need not to cause stack overflow"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 433.9538,
+      "finished_s": 436.2391
+    },
+    {
+      "index": 27,
+      "task_id": "axios__axios.ef36347f.func_pm_op_swap__xzbkijf8",
+      "profile_id": "swesmith/axios__axios.ef36347f",
+      "safe_profile_id": "axios__axios.ef36347f",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 20.64,
+      "repo_copy_ms": 14.12,
+      "nm_mount_ms": 2.39,
+      "overlay_restore_ms": 4.02,
+      "test_ms": 199.52,
+      "cleanup_ms": 13.53,
+      "rc": 1,
+      "passes": 0,
+      "n_fails": 1,
+      "fails": [
+        "helpers::parseProtocol should parse protocol part if it exists"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 436.2616,
+      "finished_s": 436.4747
+    },
+    {
+      "index": 28,
+      "task_id": "advplyr__audiobookshelf.626596b1.func_pm_remove_assign__ug2sgm7c",
+      "profile_id": "swesmith/advplyr__audiobookshelf.626596b1",
+      "safe_profile_id": "advplyr__audiobookshelf.626596b1",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 382.08,
+      "repo_copy_ms": 50.94,
+      "nm_mount_ms": 3.31,
+      "overlay_restore_ms": 327.7,
+      "test_ms": 361.35,
+      "cleanup_ms": 48.69,
+      "rc": 1,
+      "passes": 1,
+      "n_fails": 1,
+      "fails": [
+        "fileUtils recurseFiles should return filtered file list"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 436.8591,
+      "finished_s": 437.2692
+    },
+    {
+      "index": 29,
+      "task_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__tdn9bi05",
+      "profile_id": "swesmith/advplyr__audiobookshelf.626596b1",
+      "safe_profile_id": "advplyr__audiobookshelf.626596b1",
+      "view_hit": true,
+      "ready": true,
+      "attach_ms": 382.08,
+      "repo_copy_ms": 50.51,
+      "nm_mount_ms": 3.21,
+      "overlay_restore_ms": 328.23,
+      "test_ms": 363.71,
+      "cleanup_ms": 52.06,
+      "rc": 4,
+      "passes": 12,
+      "n_fails": 4,
+      "fails": [
+        "Logger #log should emit log to all connected sockets with appropriate log level",
+        "Logger #log should log fatal messages to console and file regardless of log level",
+        "Logger #log should log note messages to console and file regardless of log level",
+        "Logger socket listeners should add and remove socket listeners"
+      ],
+      "ref_exact_match": true,
+      "exec_start_s": 437.6533,
+      "finished_s": 438.0693
+    }
+  ]
+}

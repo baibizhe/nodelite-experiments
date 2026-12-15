@@ -1,0 +1,201 @@
+{
+  "host": "119.8.164.136 (32c, 62GiB+32GiB swap, XFS reflink)",
+  "profiles": [
+    "dayjs",
+    "axios",
+    "async",
+    "pdfkit"
+  ],
+  "profile_stats": {
+    "dayjs": {
+      "view_bytes": 185547042,
+      "tar_gz_bytes": 42510228,
+      "nm_files": 31116
+    },
+    "axios": {
+      "view_bytes": 231315019,
+      "tar_gz_bytes": 48341447,
+      "nm_files": 39762
+    },
+    "async": {
+      "view_bytes": 79808717,
+      "tar_gz_bytes": 19527595,
+      "nm_files": 18328
+    },
+    "pdfkit": {
+      "view_bytes": 173326579,
+      "tar_gz_bytes": 46573042,
+      "nm_files": 18932
+    }
+  },
+  "rows": [
+    {
+      "method": "NodeLite-OverlayFS",
+      "n_env": 16,
+      "ok": 16,
+      "batch_wall_s": 3.148,
+      "avg_prep_s": 0.114,
+      "max_prep_s": 0.155,
+      "avg_init_s": 0.033,
+      "avg_repo_s": 0.076,
+      "avg_nm_s": 0.002,
+      "avg_overlay_s": 0.002,
+      "avg_test_s": 1.762,
+      "avg_clean_s": 0.032
+    },
+    {
+      "method": "Docker-Official",
+      "n_env": 16,
+      "ok": 16,
+      "batch_wall_s": 3.732,
+      "avg_prep_s": 0.516,
+      "max_prep_s": 0.76,
+      "avg_init_s": 0.403,
+      "avg_repo_s": 0.0,
+      "avg_nm_s": 0.0,
+      "avg_overlay_s": 0.0,
+      "avg_test_s": 1.797,
+      "avg_clean_s": 0.2
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 16,
+      "ok": 16,
+      "batch_wall_s": 19.476,
+      "avg_prep_s": 3.262,
+      "max_prep_s": 4.435,
+      "avg_init_s": 0.034,
+      "avg_repo_s": 0.068,
+      "avg_nm_s": 3.157,
+      "avg_overlay_s": 0.001,
+      "avg_test_s": 1.785,
+      "avg_clean_s": 10.804
+    },
+    {
+      "method": "NodeLite-OverlayFS",
+      "n_env": 32,
+      "ok": 32,
+      "batch_wall_s": 4.648,
+      "avg_prep_s": 0.53,
+      "max_prep_s": 0.638,
+      "avg_init_s": 0.042,
+      "avg_repo_s": 0.309,
+      "avg_nm_s": 0.004,
+      "avg_overlay_s": 0.003,
+      "avg_test_s": 2.486,
+      "avg_clean_s": 0.075
+    },
+    {
+      "method": "Docker-Official",
+      "n_env": 32,
+      "ok": 32,
+      "batch_wall_s": 5.618,
+      "avg_prep_s": 0.992,
+      "max_prep_s": 2.001,
+      "avg_init_s": 0.879,
+      "avg_repo_s": 0.0,
+      "avg_nm_s": 0.0,
+      "avg_overlay_s": 0.0,
+      "avg_test_s": 2.421,
+      "avg_clean_s": 0.254
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 32,
+      "ok": 32,
+      "batch_wall_s": 43.875,
+      "avg_prep_s": 7.369,
+      "max_prep_s": 12.297,
+      "avg_init_s": 0.035,
+      "avg_repo_s": 0.146,
+      "avg_nm_s": 7.18,
+      "avg_overlay_s": 0.007,
+      "avg_test_s": 2.033,
+      "avg_clean_s": 29.169
+    },
+    {
+      "method": "NodeLite-OverlayFS",
+      "n_env": 64,
+      "ok": 64,
+      "batch_wall_s": 8.114,
+      "avg_prep_s": 0.528,
+      "max_prep_s": 1.289,
+      "avg_init_s": 0.068,
+      "avg_repo_s": 0.447,
+      "avg_nm_s": 0.008,
+      "avg_overlay_s": 0.003,
+      "avg_test_s": 4.557,
+      "avg_clean_s": 0.11
+    },
+    {
+      "method": "Docker-Official",
+      "n_env": 64,
+      "ok": 64,
+      "batch_wall_s": 11.371,
+      "avg_prep_s": 3.256,
+      "max_prep_s": 8.281,
+      "avg_init_s": 3.12,
+      "avg_repo_s": 0.0,
+      "avg_nm_s": 0.0,
+      "avg_overlay_s": 0.0,
+      "avg_test_s": 2.659,
+      "avg_clean_s": 0.397
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 64,
+      "ok": 64,
+      "batch_wall_s": 84.579,
+      "avg_prep_s": 18.688,
+      "max_prep_s": 34.347,
+      "avg_init_s": 0.038,
+      "avg_repo_s": 0.269,
+      "avg_nm_s": 18.371,
+      "avg_overlay_s": 0.006,
+      "avg_test_s": 2.237,
+      "avg_clean_s": 53.026
+    },
+    {
+      "method": "NodeLite-OverlayFS",
+      "n_env": 128,
+      "ok": 128,
+      "batch_wall_s": 16.464,
+      "avg_prep_s": 1.679,
+      "max_prep_s": 4.339,
+      "avg_init_s": 0.095,
+      "avg_repo_s": 1.516,
+      "avg_nm_s": 0.052,
+      "avg_overlay_s": 0.011,
+      "avg_test_s": 8.46,
+      "avg_clean_s": 1.855
+    },
+    {
+      "method": "Docker-Official",
+      "n_env": 128,
+      "ok": 128,
+      "batch_wall_s": 20.276,
+      "avg_prep_s": 8.607,
+      "max_prep_s": 16.788,
+      "avg_init_s": 8.471,
+      "avg_repo_s": 0.0,
+      "avg_nm_s": 0.0,
+      "avg_overlay_s": 0.0,
+      "avg_test_s": 2.543,
+      "avg_clean_s": 0.415
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 128,
+      "ok": 128,
+      "batch_wall_s": 174.714,
+      "avg_prep_s": 54.892,
+      "max_prep_s": 107.129,
+      "avg_init_s": 0.04,
+      "avg_repo_s": 0.506,
+      "avg_nm_s": 54.314,
+      "avg_overlay_s": 0.021,
+      "avg_test_s": 2.155,
+      "avg_clean_s": 85.791
+    }
+  ]
+}

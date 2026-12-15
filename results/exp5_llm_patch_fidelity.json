@@ -1,0 +1,676 @@
+{
+  "summary": {
+    "Qwen2.5-Coder-3B": {
+      "n_patches": 42,
+      "Verify_c_count": 3,
+      "Verify_c_pct": 7.14,
+      "Verify_n_count": 3,
+      "Verify_n_pct": 7.14,
+      "TN_docker_only": 0,
+      "FP_nodelite_only": 0,
+      "agreement_pct": 100.0
+    },
+    "Qwen2.5-Coder-7B": {
+      "n_patches": 23,
+      "Verify_c_count": 7,
+      "Verify_c_pct": 30.43,
+      "Verify_n_count": 7,
+      "Verify_n_pct": 30.43,
+      "TN_docker_only": 0,
+      "FP_nodelite_only": 0,
+      "agreement_pct": 100.0
+    }
+  },
+  "rows": [
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "websockets__ws.726c3732.func_pm_ctrl_invert_if__hgpjib98",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_cond__zzmbphiq",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_op_change__qeqeoz66",
+      "repo": "dayjs",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__bqwq5ua2",
+      "repo": "redux-saga",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__bqwq5ua2",
+      "repo": "redux-saga",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "caolan__async.23dbf76a.func_pm_ctrl_invert_if__1b0erqv0",
+      "repo": "async",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "caolan__async.23dbf76a.func_pm_ctrl_invert_if__1b0erqv0",
+      "repo": "async",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_ctrl_invert_if__6yxoqn19",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_arg_swap__xcuqxp1w",
+      "repo": "redux-saga",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_arg_swap__xcuqxp1w",
+      "repo": "redux-saga",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__63f0sbfq",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_arg_swap__xcuqxp1w",
+      "repo": "redux-saga",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_remove_cond__pmek8ib1",
+      "repo": "redux-saga",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__dletfxfy",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__dletfxfy",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__dletfxfy",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_op_change__rlsl2dc9",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "websockets__ws.726c3732.func_pm_op_flip__nmg2g7so",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_op_change__rlsl2dc9",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "websockets__ws.726c3732.func_pm_op_change_const__4vv4jbja",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "websockets__ws.726c3732.func_pm_ctrl_invert_if__hgpjib98",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__dletfxfy",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "websockets__ws.726c3732.func_pm_ctrl_invert_if__hgpjib98",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_op_change__qeqeoz66",
+      "repo": "dayjs",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "repo": "dayjs",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__63f0sbfq",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__63f0sbfq",
+      "repo": "emotion",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_remove_loop__lbnwexea",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_remove_cond__dnlslfik",
+      "repo": "audiobookshelf",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_ctrl_invert_if__6yxoqn19",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "caolan__async.23dbf76a.func_pm_ctrl_invert_if__1b0erqv0",
+      "repo": "async",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__bqwq5ua2",
+      "repo": "redux-saga",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "repo": "dayjs",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_op_change_const__j4rumh1n",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "repo": "dayjs",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_op_change_const__j4rumh1n",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "websockets__ws.726c3732.func_pm_op_flip__nmg2g7so",
+      "repo": "ws",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "redux-saga__redux-saga.a4ace10d.func_pm_op_flip__olg7yj1o",
+      "repo": "redux-saga",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": true,
+      "nodelite_exc": true,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_cond__zzmbphiq",
+      "repo": "pdfkit",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "foliojs__pdfkit.d0108157.func_pm_remove_assign__dletfxfy",
+      "repo": "pdfkit",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "repo": "dayjs",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__63f0sbfq",
+      "repo": "emotion",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_arg_swap__wljssx9z",
+      "repo": "audiobookshelf",
+      "docker_pass": true,
+      "nodelite_pass": true,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__4rbx3wue",
+      "repo": "dayjs",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_flip__3lfbppqp",
+      "repo": "emotion",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "caolan__async.23dbf76a.func_pm_ctrl_invert_if__1b0erqv0",
+      "repo": "async",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_ternary__mjf5cz7g",
+      "repo": "axios",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-7B",
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_ternary__mjf5cz7g",
+      "repo": "axios",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    },
+    {
+      "model": "Qwen2.5-Coder-3B",
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_ternary__mjf5cz7g",
+      "repo": "axios",
+      "docker_pass": false,
+      "nodelite_pass": false,
+      "docker_exc": false,
+      "nodelite_exc": false,
+      "agree": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+=== Exp 3 Concurrency Benchmark (4 profiles) ===
+  ready dayjs     : view=185.5MB tar.gz=42.5MB files=31116
+  ready axios     : view=231.3MB tar.gz=48.3MB files=39762
+  ready async     : view=79.8MB tar.gz=19.5MB files=18328
+  ready pdfkit    : view=173.3MB tar.gz=46.6MB files=18932
+[NodeLite-OverlayFS N= 16] ok=16/16 wall=3.15s avg_prep=0.11s (nm=0.002s) avg_test=1.76s clean=0.03s
+[Docker-Official    N= 16] ok=16/16 wall=3.73s avg_prep=0.52s avg_test=1.80s clean=0.20s
+[MiniSandbox-JS-Tar N= 16] ok=16/16 wall=19.48s avg_prep=3.26s (nm_unpack=3.16s) avg_test=1.78s clean=10.80s
+[NodeLite-OverlayFS N= 32] ok=32/32 wall=4.65s avg_prep=0.53s (nm=0.004s) avg_test=2.49s clean=0.07s
+[Docker-Official    N= 32] ok=32/32 wall=5.62s avg_prep=0.99s avg_test=2.42s clean=0.25s
+[MiniSandbox-JS-Tar N= 32] ok=32/32 wall=43.88s avg_prep=7.37s (nm_unpack=7.18s) avg_test=2.03s clean=29.17s
+[NodeLite-OverlayFS N= 64] ok=64/64 wall=8.11s avg_prep=0.53s (nm=0.008s) avg_test=4.56s clean=0.11s
+[Docker-Official    N= 64] ok=64/64 wall=11.37s avg_prep=3.26s avg_test=2.66s clean=0.40s
+[MiniSandbox-JS-Tar N= 64] ok=64/64 wall=84.58s avg_prep=18.69s (nm_unpack=18.37s) avg_test=2.24s clean=53.03s
+[NodeLite-OverlayFS N=128] ok=128/128 wall=16.46s avg_prep=1.68s (nm=0.052s) avg_test=8.46s clean=1.85s
+[Docker-Official    N=128] ok=128/128 wall=20.28s avg_prep=8.61s avg_test=2.54s clean=0.41s
+[MiniSandbox-JS-Tar N=128] ok=128/128 wall=174.71s avg_prep=54.89s (nm_unpack=54.31s) avg_test=2.15s clean=85.79s
+
+=== EXP3_CONCURRENCY_32C_DONE ===

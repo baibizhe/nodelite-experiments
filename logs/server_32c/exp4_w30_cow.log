@@ -1,0 +1,39 @@
+[P0-R r1] full=437.20s ttfe=25.52s wait=0.00s attach_sum=4.47s (nm_mount_avg=1.96ms) exact_ref=29/30 views=3.01GB
+[P2-R r1] full=279.84s ttfe=25.38s wait=116.49s attach_sum=3.99s (nm_mount_avg=2.00ms) exact_ref=29/30 views=3.01GB
+[P2-R r2] full=274.24s ttfe=25.18s wait=114.94s attach_sum=4.02s (nm_mount_avg=1.95ms) exact_ref=29/30 views=3.01GB
+[P0-R r2] full=435.95s ttfe=24.79s wait=0.00s attach_sum=4.11s (nm_mount_avg=1.93ms) exact_ref=29/30 views=3.01GB
+[P0-R r3] full=438.07s ttfe=25.16s wait=0.00s attach_sum=4.02s (nm_mount_avg=1.94ms) exact_ref=29/30 views=3.01GB
+[P2-R r3] full=277.49s ttfe=25.04s wait=116.32s attach_sum=4.11s (nm_mount_avg=1.95ms) exact_ref=29/30 views=3.01GB
+
+=== EXP4_W30_COW_DONE ===
+{
+  "host": "119.8.164.136 (32c, XFS reflink, OverlayFS CoW)",
+  "paired": [
+    {
+      "repeat": 1,
+      "P0_R_s": 437.197,
+      "P2_R_s": 279.839,
+      "delta_s": 157.358,
+      "speedup": 1.5623
+    },
+    {
+      "repeat": 2,
+      "P0_R_s": 435.955,
+      "P2_R_s": 274.236,
+      "delta_s": 161.719,
+      "speedup": 1.5897
+    },
+    {
+      "repeat": 3,
+      "P0_R_s": 438.069,
+      "P2_R_s": 277.492,
+      "delta_s": 160.577,
+      "speedup": 1.5787
+    }
+  ],
+  "median_P0_R_s": 437.197,
+  "median_P2_R_s": 277.492,
+  "median_delta_s": 160.577,
+  "median_speedup": 1.5787,
+  "cross_batch_consistent_tasks": "30/30"
+}

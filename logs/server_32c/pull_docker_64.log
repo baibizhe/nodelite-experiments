@@ -1,0 +1,12 @@
+Total unique SWE-smith JS/TS Docker images: 64, total tasks: 11105
+=== Pulling W30 8 official Docker images ===
+  W30 rc=0 size=1.35GB pull=48.5s swebench/swesmith.x86_64.axios_1776_axios.ef36347f
+  W30 rc=0 size=1.17GB pull=130.19s swebench/swesmith.x86_64.caolan_1776_async.23dbf76a
+  W30 rc=0 size=1.20GB pull=128.41s swebench/swesmith.x86_64.foliojs_1776_pdfkit.d0108157
+  W30 rc=1 size=0.00GB pull=14.29s swebench/swesmith.x86_64.redux-saga_1776_redux-saga.a4ace10d
+  W30 rc=0 size=1.36GB pull=90.58s swebench/swesmith.x86_64.iamkun_1776_dayjs.c8a26460
+  W30 rc=0 size=0.40GB pull=45.51s swebench/swesmith.x86_64.websockets_1776_ws.726c3732
+  W30 rc=0 size=2.98GB pull=273.58s swebench/swesmith.x86_64.emotion-js_1776_emotion.b882bcba
+  W30 rc=0 size=2.08GB pull=288.95s swebench/swesmith.x86_64.advplyr_1776_audiobookshelf.626596b1
+W30_DOCKER_READY overlay2_bytes=8.12GB
+=== Pulling remaining 56 official Docker images ===

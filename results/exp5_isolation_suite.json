@@ -1,0 +1,42 @@
+{
+  "all_pass": true,
+  "passed": 5,
+  "total": 5,
+  "tests": [
+    {
+      "test": "same_key_single_publish",
+      "builds": 1,
+      "key": "a76b8030f7d0c211",
+      "pass": true
+    },
+    {
+      "test": "cow_node_modules_write_isolation",
+      "target_file": "@ampproject/remapping/dist/remapping.umd.js",
+      "orig_sha256": "cbabc0ab06bf78b0",
+      "overlayfs_rolloutA_mutated": true,
+      "overlayfs_rolloutB_clean": true,
+      "overlayfs_view_clean": true,
+      "overlayfs_no_sentinel_leak": true,
+      "legacy_hardlink_contaminated": true,
+      "pass": true
+    },
+    {
+      "test": "lock_change_invalidates",
+      "before": "a76b8030f7d0c211",
+      "after": "9f54cca0ae9af518",
+      "pass": true
+    },
+    {
+      "test": "manifest_change_invalidates",
+      "before": "9f54cca0ae9af518",
+      "after": "2b895de3b2b8e246",
+      "pass": true
+    },
+    {
+      "test": "failed_build_clean_retry",
+      "clean_after_fail": true,
+      "retry_ok": true,
+      "pass": true
+    }
+  ]
+}

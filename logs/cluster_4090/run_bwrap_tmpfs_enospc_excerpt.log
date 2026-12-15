@@ -1,0 +1,81 @@
+=== Preparing dayjs & axios views + tarballs on cluster-4090 ===
+  dayjs: files=31114, view=185.4MB, tar.gz=42.8MB
+  built view axios in 10.6s
+  axios: files=39760, view=231.3MB, tar.gz=48.7MB
+
+=== Verifying rootless bwrap --overlay write isolation ===
+ROOTLESS_BWRAP_ISOLATION_OK=True (inside_changed=True, lower_intact=True)
+[bwrap-overlay N= 16] ok=16/16 wall=2.72s avg_prep=0.70s max_prep=0.77s avg_test=1.07s
+[tarball-js    N= 16] ok=16/16 wall=16.51s avg_prep=1.64s max_prep=1.82s avg_test=1.06s
+[bwrap-overlay N= 32] ok=32/32 wall=3.79s avg_prep=1.37s max_prep=1.59s avg_test=1.18s
+tar: tar: tar: tar: node_modules/babel-register/node_modules/core-js/library/fn/date/to-iso-string.js: Cannot opentar: tar: node_modules/babylon/LICENSE: Cannot opentar: node_modules/babel-runtime/node_modules/core-js/core/index.js: Cannot opennode_modules/optimist/example: Cannot mkdirnode_modules/errno/cli.js: Cannot opennode_modules/tryer/lib: Cannot mkdirnode_modules/@webassemblyjs/ast: Cannot mkdir: No space left on device
+: No space left on device
+: No space left on device: No space left on device
+
+: No space left on device
+: No space left on device: No space left on device
+
+tar: node_modules/babel-plugin-polyfill-corejs3: Cannot mkdirtar: tar: : No space left on devicenode_modules/tryer/lib: Cannot mkdirtar: node_modules/babel-runtime/node_modules/core-js/core/function.js: Cannot opentar: 
+tar: : No space left on devicenode_modules/babel-register/node_modules/core-js/library/fn/get-iterator.js: Cannot open: No space left on devicenode_modules/@webassemblyjs/ast/lib/clone.js: Cannot opennode_modules/optimist/example: Cannot mkdir
+: No space left on device
+: No space left on device: No space left on devicetar: 
+tar: 
+
+node_modules/tryer/lib/tryer.min.js: Cannot opennode_modules/babel-plugin-polyfill-corejs3/lib/shipped-proposals.js: Cannot opentar: tar: tar: tar: tar: : No such file or directory: No space left on devicenode_modules/babel-register/node_modules/core-js/library/fn/set-immediate.js: Cannot opennode_modules/when: Cannot mkdirnode_modules/optimist/example/boolean_single.js: Cannot opennode_modules/@webassemblyjs/ast/lib/types: Cannot mkdirnode_modules/babel-runtime/node_modules/core-js/modules: Cannot mkdir
+
+: No space left on device: No space left on device: No such file or directory: No space left on device: No space left on device
+
+
+
+
+tar: tar: node_modules/optimist/example: Cannot mkdirnode_modules/@webassemblyjs/ast/lib/types: Cannot mkdirtar: tar: : No space left on devicetar: : No space left on devicenode_modules/when/lib/format.js: Cannot opennode_modules/tryer/AUTHORS: Cannot opentar: 
+node_modules/babel-register/node_modules/core-js/library/fn/number/virtual: Cannot mkdir
+: No space left on device: No space left on devicenode_modules/babel-plugin-polyfill-corejs3/lib/utils.js: Cannot opentar: : No space left on devicetar: 
+
+: No space left on devicenode_modules/optimist/example/string.js: Cannot open
+node_modules/@webassemblyjs/ast/lib/types/nodes.js: Cannot open
+tar: tar: tar: : No such file or directory: No such file or directorynode_modules/when/lib/apply.js: Cannot opennode_modules/tryer/CHANGES.md: Cannot opennode_modules/babel-runtime/node_modules/core-js/modules/_wks-define.js: Cannot open
+
+: No space left on device: No space left on device: No space left on devicetar: 
+
+--- [truncated repetitive ENOSPC lines] ---
+tar: node_modules/file-uri-to-path/test: Cannot mkdir: No space left on device
+tar: node_modules/file-uri-to-path/test/tests.json: Cannot open: No such file or directory
+tar: node_modules/cross-env/dist/is-windows.js: Cannot open: No space left on device
+tar: node_modules/cross-env/dist/index.js: Cannot open: No space left on device
+tar: node_modules/cross-env/dist/variable.js: Cannot open: No space left on device
+tar: node_modules/cross-env/dist/bin/cross-env.js: Cannot open: No space left on device
+tar: node_modules/cross-env/package.json: Cannot open: No space left on device
+tar: node_modules/cross-env/README.md: Cannot open: No space left on device
+tar: node_modules/mississippi: Cannot mkdir: No space left on device
+tar: node_modules/mississippi/package.json: Cannot open: No space left on device
+tar: node_modules/mississippi/index.js: Cannot open: No space left on device
+tar: node_modules/mississippi/license: Cannot open: No space left on device
+tar: node_modules/mississippi/readme.md: Cannot open: No space left on device
+tar: node_modules/mississippi/changelog.md: Cannot open: No space left on device
+tar: node_modules/boom: Cannot mkdir: No space left on device
+tar: node_modules/boom: Cannot mkdir: No space left on device
+tar: node_modules/boom/lib: Cannot mkdir: No such file or directory
+tar: node_modules/boom/lib: Cannot mkdir: No such file or directory
+tar: node_modules/boom/lib/index.js: Cannot open: No such file or directory
+tar: Exiting with failure status due to previous errors
+Traceback (most recent call last):
+  File "/mnt/data/users/xingkun/nodelite/run_bwrap_concurrency.py", line 191, in <module>
+    res = [f.result() for f in as_completed(futs)]
+           ~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/mnt/data/users/xingkun/nodelite/run_bwrap_concurrency.py", line 148, in run_one_tarball
+    subprocess.run(["tar", "-xzf", str(tb_path), "-C", str(ws)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['tar', '-xzf', '/mnt/data/users/xingkun/nodelite/tarballs/dayjs.tar.gz', '-C', '/tmp/xingkun_nodelite_bwrap/tar_32/r012/ws']' returned non-zero exit status 2.

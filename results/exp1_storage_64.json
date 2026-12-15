@@ -1,0 +1,671 @@
+{
+  "n_profiles_total": 64,
+  "n_profiles_pulled": 64,
+  "n_profiles_extracted": 64,
+  "total_tasks": 11105,
+  "docker_actual_overlay2_gb": 104.09,
+  "docker_virtual_sum_gb": 124.49,
+  "docker_actual_mb_per_task": 9.37,
+  "toolchain_shared_gb": 0.647,
+  "nodelite_views_only_gb": 44.3,
+  "nodelite_sources_gb": 3.55,
+  "nodelite_total_gb": 48.5,
+  "nodelite_mb_per_task": 4.37,
+  "nodelite_pct_of_docker_overlay2": 46.6,
+  "nodelite_pct_of_docker_virtual": 38.96,
+  "minisandbox_js_tars_only_gb": 11.42,
+  "minisandbox_js_total_gb": 15.62,
+  "minisandbox_js_mb_per_task": 1.41,
+  "nm_files_stats": {
+    "count_nonzero": 64,
+    "min": 5743,
+    "p25": 23364,
+    "median": 43447,
+    "mean": 72829,
+    "p75": 114247,
+    "max": 250086
+  },
+  "per_profile": [
+    {
+      "image": "swebench/swesmith.x86_64.automattic_1776_mongoose.5f57a5bb",
+      "repo": "swesmith/Automattic__mongoose.5f57a5bb",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 23364,
+      "nm_view_bytes": 180532819,
+      "src_bytes": 6723863,
+      "tar_gz_bytes": 37772259
+    },
+    {
+      "image": "swebench/swesmith.x86_64.effect-ts_1776_effect.5df4da10",
+      "repo": "swesmith/Effect-TS__effect.5df4da10",
+      "ok": true,
+      "nm_roots": 37,
+      "nm_files": 75636,
+      "nm_view_bytes": 975053620,
+      "src_bytes": 27495212,
+      "tar_gz_bytes": 279812124
+    },
+    {
+      "image": "swebench/swesmith.x86_64.fuellabs_1776_fuels-ts.b3f37c91",
+      "repo": "swesmith/FuelLabs__fuels-ts.b3f37c91",
+      "ok": true,
+      "nm_roots": 36,
+      "nm_files": 165010,
+      "nm_view_bytes": 1833148068,
+      "src_bytes": 1067474998,
+      "tar_gz_bytes": 568970227
+    },
+    {
+      "image": "swebench/swesmith.x86_64.gitbookio_1776_gitbook.81f8ddcf",
+      "repo": "swesmith/GitbookIO__gitbook.81f8ddcf",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 201351,
+      "nm_view_bytes": 1778020840,
+      "src_bytes": 9903359,
+      "tar_gz_bytes": 550211488
+    },
+    {
+      "image": "swebench/swesmith.x86_64.nativescript_1776_nativescript.3d6a4392",
+      "repo": "swesmith/NativeScript__NativeScript.3d6a4392",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 56164,
+      "nm_view_bytes": 687743870,
+      "src_bytes": 211531353,
+      "tar_gz_bytes": 213862003
+    },
+    {
+      "image": "swebench/swesmith.x86_64.netflix_1776_falcor.39d64776",
+      "repo": "swesmith/Netflix__falcor.39d64776",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 31159,
+      "nm_view_bytes": 123126667,
+      "src_bytes": 5600987,
+      "tar_gz_bytes": 28713473
+    },
+    {
+      "image": "swebench/swesmith.x86_64.opencut-app_1776_opencut.e84c0cfd",
+      "repo": "swesmith/OpenCut-app__OpenCut.e84c0cfd",
+      "ok": true,
+      "nm_roots": 2,
+      "nm_files": 56181,
+      "nm_view_bytes": 1244303867,
+      "src_bytes": 35044094,
+      "tar_gz_bytes": 355942908
+    },
+    {
+      "image": "swebench/swesmith.x86_64.reactivex_1776_rxjs.c15b37f8",
+      "repo": "swesmith/ReactiveX__rxjs.c15b37f8",
+      "ok": true,
+      "nm_roots": 3,
+      "nm_files": 160279,
+      "nm_view_bytes": 1046440601,
+      "src_bytes": 23011309,
+      "tar_gz_bytes": 236891664
+    },
+    {
+      "image": "swebench/swesmith.x86_64.redocly_1776_redoc.d41fd46f",
+      "repo": "swesmith/Redocly__redoc.d41fd46f",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 44299,
+      "nm_view_bytes": 269133507,
+      "src_bytes": 5307552,
+      "tar_gz_bytes": 59204622
+    },
+    {
+      "image": "swebench/swesmith.x86_64.shopify_1776_draggable.8a1eed57",
+      "repo": "swesmith/Shopify__draggable.8a1eed57",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 28147,
+      "nm_view_bytes": 175636401,
+      "src_bytes": 1527767,
+      "tar_gz_bytes": 37802265
+    },
+    {
+      "image": "swebench/swesmith.x86_64.advplyr_1776_audiobookshelf.626596b1",
+      "repo": "swesmith/advplyr__audiobookshelf.626596b1",
+      "ok": true,
+      "nm_roots": 2,
+      "nm_files": 61149,
+      "nm_view_bytes": 344073263,
+      "src_bytes": 26631900,
+      "tar_gz_bytes": 90531310
+    },
+    {
+      "image": "swebench/swesmith.x86_64.ajayyy_1776_sponsorblock.dfddffbc",
+      "repo": "swesmith/ajayyy__SponsorBlock.dfddffbc",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 36607,
+      "nm_view_bytes": 243148857,
+      "src_bytes": 13718929,
+      "tar_gz_bytes": 56255362
+    },
+    {
+      "image": "swebench/swesmith.x86_64.antvis_1776_g6.91c0ac85",
+      "repo": "swesmith/antvis__G6.91c0ac85",
+      "ok": true,
+      "nm_roots": 8,
+      "nm_files": 159994,
+      "nm_view_bytes": 1290651671,
+      "src_bytes": 18034330,
+      "tar_gz_bytes": 319776437
+    },
+    {
+      "image": "swebench/swesmith.x86_64.axios_1776_axios.ef36347f",
+      "repo": "swesmith/axios__axios.ef36347f",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 39760,
+      "nm_view_bytes": 231313200,
+      "src_bytes": 4279801,
+      "tar_gz_bytes": 48338902
+    },
+    {
+      "image": "swebench/swesmith.x86_64.babel_1776_babel.2ea3fc8f",
+      "repo": "swesmith/babel__babel.2ea3fc8f",
+      "ok": true,
+      "nm_roots": 175,
+      "nm_files": 69539,
+      "nm_view_bytes": 232620625,
+      "src_bytes": 63367694,
+      "tar_gz_bytes": 48800454
+    },
+    {
+      "image": "swebench/swesmith.x86_64.balderdashy_1776_sails.ffebacc5",
+      "repo": "swesmith/balderdashy__sails.ffebacc5",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 18930,
+      "nm_view_bytes": 72747495,
+      "src_bytes": 3575568,
+      "tar_gz_bytes": 19156994
+    },
+    {
+      "image": "swebench/swesmith.x86_64.bluesky-social_1776_social-app.cbd48c85",
+      "repo": "swesmith/bluesky-social__social-app.cbd48c85",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 250086,
+      "nm_view_bytes": 1560952433,
+      "src_bytes": 73001906,
+      "tar_gz_bytes": 373065230
+    },
+    {
+      "image": "swebench/swesmith.x86_64.bootstrap-vue_1776_bootstrap-vue.9a246f45",
+      "repo": "swesmith/bootstrap-vue__bootstrap-vue.9a246f45",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 59410,
+      "nm_view_bytes": 315572747,
+      "src_bytes": 67038311,
+      "tar_gz_bytes": 71164427
+    },
+    {
+      "image": "swebench/swesmith.x86_64.bpampuch_1776_pdfmake.719e7314",
+      "repo": "swesmith/bpampuch__pdfmake.719e7314",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 23862,
+      "nm_view_bytes": 104663749,
+      "src_bytes": 20818848,
+      "tar_gz_bytes": 24520906
+    },
+    {
+      "image": "swebench/swesmith.x86_64.brianc_1776_node-postgres.ecff60dc",
+      "repo": "swesmith/brianc__node-postgres.ecff60dc",
+      "ok": true,
+      "nm_roots": 10,
+      "nm_files": 32702,
+      "nm_view_bytes": 669808102,
+      "src_bytes": 1501385,
+      "tar_gz_bytes": 188157839
+    },
+    {
+      "image": "swebench/swesmith.x86_64.caolan_1776_async.23dbf76a",
+      "repo": "swesmith/caolan__async.23dbf76a",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 18326,
+      "nm_view_bytes": 79808146,
+      "src_bytes": 10007310,
+      "tar_gz_bytes": 19515103
+    },
+    {
+      "image": "swebench/swesmith.x86_64.coder_1776_code-server.e90504b8",
+      "repo": "swesmith/coder__code-server.e90504b8",
+      "ok": true,
+      "nm_roots": 56,
+      "nm_files": 122198,
+      "nm_view_bytes": 2832409739,
+      "src_bytes": 134030509,
+      "tar_gz_bytes": 650923815
+    },
+    {
+      "image": "swebench/swesmith.x86_64.directus_1776_directus.ac922d18",
+      "repo": "swesmith/directus__directus.ac922d18",
+      "ok": true,
+      "nm_roots": 37,
+      "nm_files": 121656,
+      "nm_view_bytes": 809900890,
+      "src_bytes": 19202990,
+      "tar_gz_bytes": 217646925
+    },
+    {
+      "image": "swebench/swesmith.x86_64.emotion-js_1776_emotion.b882bcba",
+      "repo": "swesmith/emotion-js__emotion.b882bcba",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 169305,
+      "nm_view_bytes": 1662804702,
+      "src_bytes": 332484073,
+      "tar_gz_bytes": 484355566
+    },
+    {
+      "image": "swebench/swesmith.x86_64.enzymejs_1776_enzyme.61e1b47c",
+      "repo": "swesmith/enzymejs__enzyme.61e1b47c",
+      "ok": true,
+      "nm_roots": 15,
+      "nm_files": 240057,
+      "nm_view_bytes": 867254804,
+      "src_bytes": 1324976,
+      "tar_gz_bytes": 184483888
+    },
+    {
+      "image": "swebench/swesmith.x86_64.fabricjs_1776_fabric.js.6742471c",
+      "repo": "swesmith/fabricjs__fabric.js.6742471c",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 21825,
+      "nm_view_bytes": 175285507,
+      "src_bytes": 43027416,
+      "tar_gz_bytes": 44685866
+    },
+    {
+      "image": "swebench/swesmith.x86_64.foambubble_1776_foam.2cac8162",
+      "repo": "swesmith/foambubble__foam.2cac8162",
+      "ok": true,
+      "nm_roots": 2,
+      "nm_files": 76246,
+      "nm_view_bytes": 584007831,
+      "src_bytes": 70787508,
+      "tar_gz_bytes": 112909204
+    },
+    {
+      "image": "swebench/swesmith.x86_64.foliojs_1776_pdfkit.d0108157",
+      "repo": "swesmith/foliojs__pdfkit.d0108157",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 18930,
+      "nm_view_bytes": 172535774,
+      "src_bytes": 36011266,
+      "tar_gz_bytes": 45781314
+    },
+    {
+      "image": "swebench/swesmith.x86_64.homebridge_1776_homebridge.3a341e08",
+      "repo": "swesmith/homebridge__homebridge.3a341e08",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 18069,
+      "nm_view_bytes": 114543137,
+      "src_bytes": 1543758,
+      "tar_gz_bytes": 24462386
+    },
+    {
+      "image": "swebench/swesmith.x86_64.humanlayer_1776_12-factor-agents.d20c7283",
+      "repo": "swesmith/humanlayer__12-factor-agents.d20c7283",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 5743,
+      "nm_view_bytes": 140745085,
+      "src_bytes": 47018178,
+      "tar_gz_bytes": 45025673
+    },
+    {
+      "image": "swebench/swesmith.x86_64.iamkun_1776_dayjs.c8a26460",
+      "repo": "swesmith/iamkun__dayjs.c8a26460",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 31114,
+      "nm_view_bytes": 185379178,
+      "src_bytes": 1963894,
+      "tar_gz_bytes": 42478150
+    },
+    {
+      "image": "swebench/swesmith.x86_64.jantimon_1776_html-webpack-plugin.9a39db80",
+      "repo": "swesmith/jantimon__html-webpack-plugin.9a39db80",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 22057,
+      "nm_view_bytes": 167537476,
+      "src_bytes": 1615279,
+      "tar_gz_bytes": 34774271
+    },
+    {
+      "image": "swebench/swesmith.x86_64.jaredpalmer_1776_formik.91475adb",
+      "repo": "swesmith/jaredpalmer__formik.91475adb",
+      "ok": true,
+      "nm_roots": 4,
+      "nm_files": 109575,
+      "nm_view_bytes": 1060459282,
+      "src_bytes": 8280687,
+      "tar_gz_bytes": 264221904
+    },
+    {
+      "image": "swebench/swesmith.x86_64.josdejong_1776_jsoneditor.0319b213",
+      "repo": "swesmith/josdejong__jsoneditor.0319b213",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 21268,
+      "nm_view_bytes": 152321591,
+      "src_bytes": 2687778,
+      "tar_gz_bytes": 31355061
+    },
+    {
+      "image": "swebench/swesmith.x86_64.josdejong_1776_mathjs.04e6e2d7",
+      "repo": "swesmith/josdejong__mathjs.04e6e2d7",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 24197,
+      "nm_view_bytes": 138501163,
+      "src_bytes": 15662148,
+      "tar_gz_bytes": 30263056
+    },
+    {
+      "image": "swebench/swesmith.x86_64.marko-js_1776_marko.24b9402c",
+      "repo": "swesmith/marko-js__marko.24b9402c",
+      "ok": true,
+      "nm_roots": 6,
+      "nm_files": 17498,
+      "nm_view_bytes": 165627489,
+      "src_bytes": 10542218,
+      "tar_gz_bytes": 38467885
+    },
+    {
+      "image": "swebench/swesmith.x86_64.marmelab_1776_react-admin.823caa0b",
+      "repo": "swesmith/marmelab__react-admin.823caa0b",
+      "ok": true,
+      "nm_roots": 5,
+      "nm_files": 250048,
+      "nm_view_bytes": 788310277,
+      "src_bytes": 161805391,
+      "tar_gz_bytes": 213453981
+    },
+    {
+      "image": "swebench/swesmith.x86_64.mholt_1776_papaparse.b10b87ef",
+      "repo": "swesmith/mholt__PapaParse.b10b87ef",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 5896,
+      "nm_view_bytes": 486691301,
+      "src_bytes": 51126759,
+      "tar_gz_bytes": 149037315
+    },
+    {
+      "image": "swebench/swesmith.x86_64.microsoft_1776_vscode.4166e90a",
+      "repo": "swesmith/microsoft__vscode.4166e90a",
+      "ok": true,
+      "nm_roots": 53,
+      "nm_files": 113265,
+      "nm_view_bytes": 2902964956,
+      "src_bytes": 144122913,
+      "tar_gz_bytes": 699378520
+    },
+    {
+      "image": "swebench/swesmith.x86_64.mochajs_1776_mocha.410ce0d2",
+      "repo": "swesmith/mochajs__mocha.410ce0d2",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 38828,
+      "nm_view_bytes": 630797963,
+      "src_bytes": 4936147,
+      "tar_gz_bytes": 125364120
+    },
+    {
+      "image": "swebench/swesmith.x86_64.necolas_1776_react-native-web.a9de220b",
+      "repo": "swesmith/necolas__react-native-web.a9de220b",
+      "ok": true,
+      "nm_roots": 2,
+      "nm_files": 33963,
+      "nm_view_bytes": 316028949,
+      "src_bytes": 2367495,
+      "tar_gz_bytes": 76811228
+    },
+    {
+      "image": "swebench/swesmith.x86_64.nestjs_1776_nest.346c9543",
+      "repo": "swesmith/nestjs__nest.346c9543",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 126705,
+      "nm_view_bytes": 664537865,
+      "src_bytes": 5471455,
+      "tar_gz_bytes": 137968976
+    },
+    {
+      "image": "swebench/swesmith.x86_64.nightwatchjs_1776_nightwatch.54c8550c",
+      "repo": "swesmith/nightwatchjs__nightwatch.54c8550c",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 23743,
+      "nm_view_bytes": 310670054,
+      "src_bytes": 5369920,
+      "tar_gz_bytes": 83154590
+    },
+    {
+      "image": "swebench/swesmith.x86_64.nock_1776_nock.e7418da2",
+      "repo": "swesmith/nock__nock.e7418da2",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 26097,
+      "nm_view_bytes": 152720583,
+      "src_bytes": 1390569,
+      "tar_gz_bytes": 33339533
+    },
+    {
+      "image": "swebench/swesmith.x86_64.novnc_1776_novnc.d44f7e04",
+      "repo": "swesmith/novnc__noVNC.d44f7e04",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 13861,
+      "nm_view_bytes": 76779756,
+      "src_bytes": 2791113,
+      "tar_gz_bytes": 16738599
+    },
+    {
+      "image": "swebench/swesmith.x86_64.payloadcms_1776_payload.8f660355",
+      "repo": "swesmith/payloadcms__payload.8f660355",
+      "ok": true,
+      "nm_roots": 50,
+      "nm_files": 195931,
+      "nm_view_bytes": 2240392643,
+      "src_bytes": 47818833,
+      "tar_gz_bytes": 616995092
+    },
+    {
+      "image": "swebench/swesmith.x86_64.react-hook-form_1776_react-hook-form.3adba2b8",
+      "repo": "swesmith/react-hook-form__react-hook-form.3adba2b8",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 35313,
+      "nm_view_bytes": 291172197,
+      "src_bytes": 5337032,
+      "tar_gz_bytes": 71925676
+    },
+    {
+      "image": "swebench/swesmith.x86_64.reactjs_1776_react-transition-group.2989b5b8",
+      "repo": "swesmith/reactjs__react-transition-group.2989b5b8",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 59450,
+      "nm_view_bytes": 398023052,
+      "src_bytes": 2908890,
+      "tar_gz_bytes": 111074175
+    },
+    {
+      "image": "swebench/swesmith.x86_64.redux-saga_1776_redux-saga.a4ace10d",
+      "repo": "swesmith/redux-saga__redux-saga.a4ace10d",
+      "ok": true,
+      "nm_roots": 10,
+      "nm_files": 43005,
+      "nm_view_bytes": 270361904,
+      "src_bytes": 2849577,
+      "tar_gz_bytes": 57584768
+    },
+    {
+      "image": "swebench/swesmith.x86_64.refined-github_1776_refined-github.d4a7c3fb",
+      "repo": "swesmith/refined-github__refined-github.d4a7c3fb",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 21232,
+      "nm_view_bytes": 252890603,
+      "src_bytes": 2675861,
+      "tar_gz_bytes": 73584506
+    },
+    {
+      "image": "swebench/swesmith.x86_64.remy_1776_nodemon.daad5c16",
+      "repo": "swesmith/remy__nodemon.daad5c16",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 17415,
+      "nm_view_bytes": 62527541,
+      "src_bytes": 1056460,
+      "tar_gz_bytes": 13818566
+    },
+    {
+      "image": "swebench/swesmith.x86_64.segmentio_1776_evergreen.9b774aee",
+      "repo": "swesmith/segmentio__evergreen.9b774aee",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 65294,
+      "nm_view_bytes": 871277300,
+      "src_bytes": 6693541,
+      "tar_gz_bytes": 229298049
+    },
+    {
+      "image": "swebench/swesmith.x86_64.strapi_1776_strapi.e5b87a54",
+      "repo": "swesmith/strapi__strapi.e5b87a54",
+      "ok": true,
+      "nm_roots": 23,
+      "nm_files": 172995,
+      "nm_view_bytes": 1239721754,
+      "src_bytes": 251291090,
+      "tar_gz_bytes": 292394898
+    },
+    {
+      "image": "swebench/swesmith.x86_64.sveltejs_1776_svelte.6c9717a9",
+      "repo": "swesmith/sveltejs__svelte.6c9717a9",
+      "ok": true,
+      "nm_roots": 3,
+      "nm_files": 15220,
+      "nm_view_bytes": 173390106,
+      "src_bytes": 5938155,
+      "tar_gz_bytes": 43470159
+    },
+    {
+      "image": "swebench/swesmith.x86_64.svg_1776_svgo.c06d8f68",
+      "repo": "swesmith/svg__svgo.c06d8f68",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 15475,
+      "nm_view_bytes": 143643868,
+      "src_bytes": 42718158,
+      "tar_gz_bytes": 31279982
+    },
+    {
+      "image": "swebench/swesmith.x86_64.tinacms_1776_tinacms.dffb104f",
+      "repo": "swesmith/tinacms__tinacms.dffb104f",
+      "ok": true,
+      "nm_roots": 30,
+      "nm_files": 182062,
+      "nm_view_bytes": 1955964731,
+      "src_bytes": 13943849,
+      "tar_gz_bytes": 536384130
+    },
+    {
+      "image": "swebench/swesmith.x86_64.trpc_1776_trpc.2f40ba93",
+      "repo": "swesmith/trpc__trpc.2f40ba93",
+      "ok": true,
+      "nm_roots": 48,
+      "nm_files": 205036,
+      "nm_view_bytes": 2419227165,
+      "src_bytes": 5462383,
+      "tar_gz_bytes": 700455553
+    },
+    {
+      "image": "swebench/swesmith.x86_64.ueberdosis_1776_tiptap.2d6de06c",
+      "repo": "swesmith/ueberdosis__tiptap.2d6de06c",
+      "ok": true,
+      "nm_roots": 74,
+      "nm_files": 58253,
+      "nm_view_bytes": 443701206,
+      "src_bytes": 8221022,
+      "tar_gz_bytes": 125512755
+    },
+    {
+      "image": "swebench/swesmith.x86_64.umijs_1776_qiankun.693cdde7",
+      "repo": "swesmith/umijs__qiankun.693cdde7",
+      "ok": true,
+      "nm_roots": 10,
+      "nm_files": 72494,
+      "nm_view_bytes": 510457064,
+      "src_bytes": 2615793,
+      "tar_gz_bytes": 129712898
+    },
+    {
+      "image": "swebench/swesmith.x86_64.vitejs_1776_vite.8b47ff76",
+      "repo": "swesmith/vitejs__vite.8b47ff76",
+      "ok": true,
+      "nm_roots": 82,
+      "nm_files": 43889,
+      "nm_view_bytes": 501632882,
+      "src_bytes": 17901800,
+      "tar_gz_bytes": 142876771
+    },
+    {
+      "image": "swebench/swesmith.x86_64.voideditor_1776_void.17e7a5b1",
+      "repo": "swesmith/voideditor__void.17e7a5b1",
+      "ok": true,
+      "nm_roots": 48,
+      "nm_files": 114247,
+      "nm_view_bytes": 2905392090,
+      "src_bytes": 298514804,
+      "tar_gz_bytes": 681444429
+    },
+    {
+      "image": "swebench/swesmith.x86_64.webpack_1776_webpack.24e3c2d2",
+      "repo": "swesmith/webpack__webpack.24e3c2d2",
+      "ok": true,
+      "nm_roots": 159,
+      "nm_files": 46810,
+      "nm_view_bytes": 419001919,
+      "src_bytes": 34441469,
+      "tar_gz_bytes": 100693705
+    },
+    {
+      "image": "swebench/swesmith.x86_64.websockets_1776_ws.726c3732",
+      "repo": "swesmith/websockets__ws.726c3732",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 6387,
+      "nm_view_bytes": 43326594,
+      "src_bytes": 495968,
+      "tar_gz_bytes": 9755352
+    },
+    {
+      "image": "swebench/swesmith.x86_64.welldone-software_1776_why-did-you-render.3ec3512d",
+      "repo": "swesmith/welldone-software__why-did-you-render.3ec3512d",
+      "ok": true,
+      "nm_roots": 1,
+      "nm_files": 26466,
+      "nm_view_bytes": 144675569,
+      "src_bytes": 1796477,
+      "tar_gz_bytes": 31321771
+    }
+  ],
+  "pull_failures": []
+}

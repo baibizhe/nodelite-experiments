@@ -1,0 +1,114 @@
+{
+  "host": "FA002260 (64c, 247GiB, NVMe, rootless bwrap)",
+  "meta": {
+    "dayjs": {
+      "nm_files": 31114,
+      "nm_bytes": 185442333,
+      "tar_gz_bytes": 42831986
+    },
+    "axios": {
+      "nm_files": 39760,
+      "nm_bytes": 231313200,
+      "tar_gz_bytes": 48723759
+    }
+  },
+  "bwrap_isolation_ok": true,
+  "rows": [
+    {
+      "method": "NodeLite-Rootless-bwrap",
+      "n_env": 16,
+      "ok": 16,
+      "batch_wall_s": 5.086,
+      "avg_prep_s": 1.017,
+      "max_prep_s": 1.126,
+      "avg_repo_s": 0.528,
+      "avg_mount_s": 0.489,
+      "avg_test_s": 2.03,
+      "avg_clean_s": 0.032
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 16,
+      "ok": 16,
+      "batch_wall_s": 21.855,
+      "avg_prep_s": 6.947,
+      "max_prep_s": 7.172,
+      "avg_repo_s": 1.087,
+      "avg_unpack_s": 5.831,
+      "avg_test_s": 5.765,
+      "avg_clean_s": 6.313
+    },
+    {
+      "method": "NodeLite-Rootless-bwrap",
+      "n_env": 32,
+      "ok": 32,
+      "batch_wall_s": 11.432,
+      "avg_prep_s": 6.214,
+      "max_prep_s": 6.54,
+      "avg_repo_s": 3.257,
+      "avg_mount_s": 2.956,
+      "avg_test_s": 2.819,
+      "avg_clean_s": 0.137
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 32,
+      "ok": 32,
+      "batch_wall_s": 58.614,
+      "avg_prep_s": 8.128,
+      "max_prep_s": 13.731,
+      "avg_repo_s": 2.36,
+      "avg_unpack_s": 5.732,
+      "avg_test_s": 11.315,
+      "avg_clean_s": 29.997
+    },
+    {
+      "method": "NodeLite-Rootless-bwrap",
+      "n_env": 64,
+      "ok": 64,
+      "batch_wall_s": 15.205,
+      "avg_prep_s": 8.419,
+      "max_prep_s": 8.721,
+      "avg_repo_s": 5.741,
+      "avg_mount_s": 2.676,
+      "avg_test_s": 3.351,
+      "avg_clean_s": 0.224
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 64,
+      "ok": 64,
+      "batch_wall_s": 188.405,
+      "avg_prep_s": 41.318,
+      "max_prep_s": 121.6,
+      "avg_repo_s": 4.699,
+      "avg_unpack_s": 36.574,
+      "avg_test_s": 13.279,
+      "avg_clean_s": 113.358
+    },
+    {
+      "method": "NodeLite-Rootless-bwrap",
+      "n_env": 128,
+      "ok": 128,
+      "batch_wall_s": 28.144,
+      "avg_prep_s": 17.026,
+      "max_prep_s": 18.224,
+      "avg_repo_s": 9.453,
+      "avg_mount_s": 7.569,
+      "avg_test_s": 5.377,
+      "avg_clean_s": 0.414
+    },
+    {
+      "method": "MiniSandbox-JS-Tarball",
+      "n_env": 128,
+      "ok": 128,
+      "batch_wall_s": 591.523,
+      "avg_prep_s": 114.082,
+      "max_prep_s": 298.913,
+      "avg_repo_s": 8.394,
+      "avg_unpack_s": 105.652,
+      "avg_test_s": 36.246,
+      "avg_clean_s": 373.199
+    }
+  ]
+}

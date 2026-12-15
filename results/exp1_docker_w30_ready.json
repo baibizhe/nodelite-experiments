@@ -1,0 +1,69 @@
+{
+  "w30_overlay2_bytes": 8122781278,
+  "images": [
+    {
+      "image": "swebench/swesmith.x86_64.axios_1776_axios.ef36347f",
+      "tasks": 133,
+      "rc": 0,
+      "pull_s": 48.5,
+      "virtual_size_bytes": 1354086908,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.caolan_1776_async.23dbf76a",
+      "tasks": 233,
+      "rc": 0,
+      "pull_s": 130.19,
+      "virtual_size_bytes": 1168043489,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.foliojs_1776_pdfkit.d0108157",
+      "tasks": 408,
+      "rc": 0,
+      "pull_s": 128.41,
+      "virtual_size_bytes": 1203152021,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.redux-saga_1776_redux-saga.a4ace10d",
+      "tasks": 153,
+      "rc": 1,
+      "pull_s": 14.29,
+      "virtual_size_bytes": 0,
+      "err": "Error response from daemon: Head \"https://registry-1.docker.io/v2/swebench/swesmith.x86_64.redux-saga_1776_redux-saga.a4ace10d/manifests/latest\": net/http: TLS handshake timeout"
+    },
+    {
+      "image": "swebench/swesmith.x86_64.iamkun_1776_dayjs.c8a26460",
+      "tasks": 99,
+      "rc": 0,
+      "pull_s": 90.58,
+      "virtual_size_bytes": 1357670527,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.websockets_1776_ws.726c3732",
+      "tasks": 131,
+      "rc": 0,
+      "pull_s": 45.51,
+      "virtual_size_bytes": 397507695,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.emotion-js_1776_emotion.b882bcba",
+      "tasks": 113,
+      "rc": 0,
+      "pull_s": 273.58,
+      "virtual_size_bytes": 2979757955,
+      "err": ""
+    },
+    {
+      "image": "swebench/swesmith.x86_64.advplyr_1776_audiobookshelf.626596b1",
+      "tasks": 45,
+      "rc": 0,
+      "pull_s": 288.95,
+      "virtual_size_bytes": 2083079613,
+      "err": ""
+    }
+  ]
+}

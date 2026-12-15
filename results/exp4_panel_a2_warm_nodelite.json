@@ -1,0 +1,8 @@
+{
+  "method": "NodeLite-Warm-CoW",
+  "seed": 101,
+  "n_tasks": 90,
+  "ok": 90,
+  "full_s": 367.04,
+  "ttfe_s": 0.02
+}

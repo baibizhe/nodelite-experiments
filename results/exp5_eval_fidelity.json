@@ -1,0 +1,1357 @@
+{
+  "overall": {
+    "total": 240,
+    "Verify_c": 115,
+    "Verify_n": 111,
+    "TP": 111,
+    "TN": 93,
+    "FP": 0,
+    "FN": 4,
+    "Exception_docker": 32,
+    "Exception_nodelite": 32,
+    "verdict_agreement_pct": 85.0,
+    "exact_failure_set_agreement_pct": 97.08,
+    "avg_docker_s": 5.631,
+    "avg_nodelite_s": 4.194
+  },
+  "buggy_only": {
+    "total": 120,
+    "Verify_c": 7,
+    "Verify_n": 6,
+    "TP": 6,
+    "TN": 93,
+    "FP": 0,
+    "FN": 1,
+    "Exception_docker": 20,
+    "Exception_nodelite": 20,
+    "verdict_agreement_pct": 82.5,
+    "exact_failure_set_agreement_pct": 96.67,
+    "avg_docker_s": 7.073,
+    "avg_nodelite_s": 5.611
+  },
+  "golden_only": {
+    "total": 120,
+    "Verify_c": 108,
+    "Verify_n": 105,
+    "TP": 105,
+    "TN": 0,
+    "FP": 0,
+    "FN": 3,
+    "Exception_docker": 12,
+    "Exception_nodelite": 12,
+    "verdict_agreement_pct": 87.5,
+    "exact_failure_set_agreement_pct": 97.5,
+    "avg_docker_s": 4.188,
+    "avg_nodelite_s": 2.778
+  },
+  "by_repo": {
+    "async": {
+      "total": 30,
+      "Verify_c": 18,
+      "Verify_n": 18,
+      "TP": 18,
+      "TN": 9,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 3,
+      "Exception_nodelite": 3,
+      "verdict_agreement_pct": 90.0,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 7.266,
+      "avg_nodelite_s": 7.046
+    },
+    "audiobookshelf": {
+      "total": 30,
+      "Verify_c": 12,
+      "Verify_n": 12,
+      "TP": 12,
+      "TN": 13,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 5,
+      "Exception_nodelite": 5,
+      "verdict_agreement_pct": 83.33,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 1.799,
+      "avg_nodelite_s": 1.969
+    },
+    "axios": {
+      "total": 30,
+      "Verify_c": 7,
+      "Verify_n": 4,
+      "TP": 4,
+      "TN": 7,
+      "FP": 0,
+      "FN": 3,
+      "Exception_docker": 16,
+      "Exception_nodelite": 16,
+      "verdict_agreement_pct": 36.67,
+      "exact_failure_set_agreement_pct": 80.0,
+      "avg_docker_s": 14.764,
+      "avg_nodelite_s": 3.56
+    },
+    "dayjs": {
+      "total": 30,
+      "Verify_c": 17,
+      "Verify_n": 16,
+      "TP": 16,
+      "TN": 13,
+      "FP": 0,
+      "FN": 1,
+      "Exception_docker": 0,
+      "Exception_nodelite": 0,
+      "verdict_agreement_pct": 96.67,
+      "exact_failure_set_agreement_pct": 96.67,
+      "avg_docker_s": 2.868,
+      "avg_nodelite_s": 2.706
+    },
+    "emotion": {
+      "total": 30,
+      "Verify_c": 16,
+      "Verify_n": 16,
+      "TP": 16,
+      "TN": 13,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 1,
+      "Exception_nodelite": 1,
+      "verdict_agreement_pct": 96.67,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 5.581,
+      "avg_nodelite_s": 5.981
+    },
+    "pdfkit": {
+      "total": 30,
+      "Verify_c": 15,
+      "Verify_n": 15,
+      "TP": 15,
+      "TN": 15,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 0,
+      "Exception_nodelite": 0,
+      "verdict_agreement_pct": 100.0,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 4.133,
+      "avg_nodelite_s": 3.962
+    },
+    "redux-saga": {
+      "total": 30,
+      "Verify_c": 15,
+      "Verify_n": 15,
+      "TP": 15,
+      "TN": 15,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 0,
+      "Exception_nodelite": 0,
+      "verdict_agreement_pct": 100.0,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 3.89,
+      "avg_nodelite_s": 3.86
+    },
+    "ws": {
+      "total": 30,
+      "Verify_c": 15,
+      "Verify_n": 15,
+      "TP": 15,
+      "TN": 8,
+      "FP": 0,
+      "FN": 0,
+      "Exception_docker": 7,
+      "Exception_nodelite": 7,
+      "verdict_agreement_pct": 76.67,
+      "exact_failure_set_agreement_pct": 100.0,
+      "avg_docker_s": 4.742,
+      "avg_nodelite_s": 4.469
+    }
+  },
+  "n_disagreements": 36,
+  "disagreements": [
+    {
+      "instance_id": "caolan__async.23dbf76a.func_pm_arg_swap__y4rljhek",
+      "repo": "async",
+      "mode": "buggy",
+      "test_files": [
+        "test/es2017/asyncFunctions.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.403
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.184
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "caolan__async.23dbf76a.func_pm_arg_swap__y4rljhek",
+      "repo": "async",
+      "mode": "golden",
+      "test_files": [
+        "test/es2017/asyncFunctions.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.378
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.253
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "caolan__async.23dbf76a.func_pm_remove_cond__hkrzgdnu",
+      "repo": "async",
+      "mode": "buggy",
+      "test_files": [
+        "test/ensureAsync.js",
+        "test/forever.js"
+      ],
+      "docker": {
+        "ok": false,
+        "exception": true,
+        "err": "Command '['docker', 'exec', 'nl_exp5_018_buggy_async_4041900', 'sh', '-c', \"if [ -x ./node_modules/.bin/mocha ]; then ./node_modules/.bin/mocha 'test/ensureAsync.js' 'test/forever.js' --reporter json ",
+        "passed": false,
+        "fails": [],
+        "passes": 0,
+        "wall_s": 120.334
+      },
+      "nodelite": {
+        "ok": false,
+        "exception": true,
+        "err": "Command '['unshare', '--pid', '--fork', '--mount-proc', 'sh', '-c', \"if [ -x ./node_modules/.bin/mocha ]; then ./node_modules/.bin/mocha 'test/ensureAsync.js' 'test/forever.js' --reporter json --timeo",
+        "passed": false,
+        "fails": [],
+        "passes": 0,
+        "wall_s": 120.128
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_ctrl_invert_if__n3f87p8o",
+      "repo": "audiobookshelf",
+      "mode": "buggy",
+      "test_files": [
+        "test/server/managers/ApiCacheManager.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.977
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.148
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_ctrl_invert_if__n3f87p8o",
+      "repo": "audiobookshelf",
+      "mode": "golden",
+      "test_files": [
+        "test/server/managers/ApiCacheManager.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.967
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.136
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_op_change_const__7im79rc3",
+      "repo": "audiobookshelf",
+      "mode": "buggy",
+      "test_files": [
+        "test/server/managers/ApiCacheManager.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.077
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.195
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_op_change_const__7im79rc3",
+      "repo": "audiobookshelf",
+      "mode": "golden",
+      "test_files": [
+        "test/server/managers/ApiCacheManager.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.924
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.155
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "advplyr__audiobookshelf.626596b1.func_pm_op_flip__6qp5r01n",
+      "repo": "audiobookshelf",
+      "mode": "golden",
+      "test_files": [
+        "test/server/managers/ApiCacheManager.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.915
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 0,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 1.134
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_arg_swap__hes6wgvt",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.658
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.363
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_arg_swap__hes6wgvt",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.606
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.412
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_aug_assign_swap__3k69iynf",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.579
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.324
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_aug_assign_swap__3k69iynf",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.497
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.323
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_ctrl_invert_if__t563ha17",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": false,
+        "passed": true,
+        "rc": 0,
+        "passes": 113,
+        "fails": [],
+        "wall_s": 47.502
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": false,
+        "passed": false,
+        "rc": 99,
+        "passes": 14,
+        "fails": [
+          "supports http with nodejs Blob should support Blob",
+          "supports http with nodejs DNS should support a custom DNS lookup function",
+          "supports http with nodejs DNS should support a custom DNS lookup function (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function that returns only IP address (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry passing",
+          "supports http with nodejs FormData SpecCompliant FormData should allow passing FormData",
+          "supports http with nodejs FormData form-data instance (https://www.npmjs.com/package/form-data) should allow passing FormData",
+          "supports http with nodejs Rate limit should support download rate limit",
+          "supports http with nodejs Rate limit should support upload rate limit",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail if response content-length header is missing (GZIP)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms GZIP decompression should support decompression",
+          "supports http with nodejs compression algorithms br decompression should not fail if response content-length header is missing (br)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms br decompression should support decompression",
+          "supports http with nodejs compression algorithms compress decompression should not fail if response content-length header is missing (compress)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms compress decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should support decompression",
+          "supports http with nodejs compression algorithms gzip decompression should not fail if response content-length header is missing (gzip)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms gzip decompression should support decompression",
+          "supports http with nodejs compression should support disabling automatic decompression of response data",
+          "supports http with nodejs compression should support gunzip error handling",
+          "supports http with nodejs compression should support transparent gunzip",
+          "supports http with nodejs progress download should support download progress capturing",
+          "supports http with nodejs progress upload should support upload progress capturing",
+          "supports http with nodejs request aborting should be able to abort the response stream",
+          "supports http with nodejs should able to cancel multiple requests with CancelToken",
+          "supports http with nodejs should allow passing JSON",
+          "supports http with nodejs should allow passing JSON with BOM",
+          "supports http with nodejs should allow the Content-Length header to be overridden",
+          "supports http with nodejs should allow the User-Agent header to be overridden",
+          "supports http with nodejs should combine baseURL and url",
+          "supports http with nodejs should display error while parsing params",
+          "supports http with nodejs should not pass through disabled proxy",
+          "supports http with nodejs should not redirect",
+          "supports http with nodejs should not use proxy for domains in no_proxy",
+          "supports http with nodejs should omit a user-agent if one is explicitly disclaimed",
+          "supports http with nodejs should parse the timeout property",
+          "supports http with nodejs should preserve the HTTP verb on redirect",
+          "supports http with nodejs should properly support default max body length (follow-redirects as well)",
+          "supports http with nodejs should provides a default User-Agent header",
+          "supports http with nodejs should re-evaluate proxy on redirect when proxy set via env var",
+          "supports http with nodejs should redirect",
+          "supports http with nodejs should respect the timeout property",
+          "supports http with nodejs should respect the timeoutErrorMessage property",
+          "supports http with nodejs should return malformed URL",
+          "supports http with nodejs should return unsupported protocol",
+          "supports http with nodejs should supply a user-agent if one is not specified",
+          "supports http with nodejs should support HTTP protocol",
+          "supports http with nodejs should support HTTP proxies",
+          "supports http with nodejs should support HTTP proxy auth",
+          "supports http with nodejs should support HTTPS protocol",
+          "supports http with nodejs should support HTTPS proxies",
+          "supports http with nodejs should support HTTPS proxy set via env var",
+          "supports http with nodejs should support IPv4 literal strings",
+          "supports http with nodejs should support IPv6 literal strings",
+          "supports http with nodejs should support UTF8",
+          "supports http with nodejs should support basic auth",
+          "supports http with nodejs should support basic auth with a header",
+          "supports http with nodejs should support beforeRedirect",
+          "supports http with nodejs should support beforeRedirect and proxy with redirect",
+          "supports http with nodejs should support buffers",
+          "supports http with nodejs should support cancel",
+          "supports http with nodejs should support function as paramsSerializer value",
+          "supports http with nodejs should support max body length",
+          "supports http with nodejs should support max content length",
+          "supports http with nodejs should support max content length for redirected",
+          "supports http with nodejs should support max redirects",
+          "supports http with nodejs should support proxy auth from env",
+          "supports http with nodejs should support proxy auth with header",
+          "supports http with nodejs should support proxy set via env var",
+          "supports http with nodejs should throw an error if http server that aborts a chunked request",
+          "supports http with nodejs should throw an error if the timeout property is not parsable as a number",
+          "supports http with nodejs should use proxy for domains not in no_proxy",
+          "supports http with nodejs should wrap HTTP errors and keep stack",
+          "supports http with nodejs should wrap interceptor errors and keep stack",
+          "supports http with nodejs streams should destroy the response stream with an error on request stream destroying",
+          "supports http with nodejs streams should pass errors for a failed stream",
+          "supports http with nodejs streams should support streams"
+        ],
+        "wall_s": 1.009
+      },
+      "agree_verdict": false,
+      "agree_fails": false
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_change__swxldldq",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": false,
+        "passed": true,
+        "rc": 0,
+        "passes": 113,
+        "fails": [],
+        "wall_s": 47.484
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": false,
+        "passed": false,
+        "rc": 99,
+        "passes": 14,
+        "fails": [
+          "supports http with nodejs Blob should support Blob",
+          "supports http with nodejs DNS should support a custom DNS lookup function",
+          "supports http with nodejs DNS should support a custom DNS lookup function (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function that returns only IP address (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry passing",
+          "supports http with nodejs FormData SpecCompliant FormData should allow passing FormData",
+          "supports http with nodejs FormData form-data instance (https://www.npmjs.com/package/form-data) should allow passing FormData",
+          "supports http with nodejs Rate limit should support download rate limit",
+          "supports http with nodejs Rate limit should support upload rate limit",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail if response content-length header is missing (GZIP)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms GZIP decompression should support decompression",
+          "supports http with nodejs compression algorithms br decompression should not fail if response content-length header is missing (br)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms br decompression should support decompression",
+          "supports http with nodejs compression algorithms compress decompression should not fail if response content-length header is missing (compress)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms compress decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should support decompression",
+          "supports http with nodejs compression algorithms gzip decompression should not fail if response content-length header is missing (gzip)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms gzip decompression should support decompression",
+          "supports http with nodejs compression should support disabling automatic decompression of response data",
+          "supports http with nodejs compression should support gunzip error handling",
+          "supports http with nodejs compression should support transparent gunzip",
+          "supports http with nodejs progress download should support download progress capturing",
+          "supports http with nodejs progress upload should support upload progress capturing",
+          "supports http with nodejs request aborting should be able to abort the response stream",
+          "supports http with nodejs should able to cancel multiple requests with CancelToken",
+          "supports http with nodejs should allow passing JSON",
+          "supports http with nodejs should allow passing JSON with BOM",
+          "supports http with nodejs should allow the Content-Length header to be overridden",
+          "supports http with nodejs should allow the User-Agent header to be overridden",
+          "supports http with nodejs should combine baseURL and url",
+          "supports http with nodejs should display error while parsing params",
+          "supports http with nodejs should not pass through disabled proxy",
+          "supports http with nodejs should not redirect",
+          "supports http with nodejs should not use proxy for domains in no_proxy",
+          "supports http with nodejs should omit a user-agent if one is explicitly disclaimed",
+          "supports http with nodejs should parse the timeout property",
+          "supports http with nodejs should preserve the HTTP verb on redirect",
+          "supports http with nodejs should properly support default max body length (follow-redirects as well)",
+          "supports http with nodejs should provides a default User-Agent header",
+          "supports http with nodejs should re-evaluate proxy on redirect when proxy set via env var",
+          "supports http with nodejs should redirect",
+          "supports http with nodejs should respect the timeout property",
+          "supports http with nodejs should respect the timeoutErrorMessage property",
+          "supports http with nodejs should return malformed URL",
+          "supports http with nodejs should return unsupported protocol",
+          "supports http with nodejs should supply a user-agent if one is not specified",
+          "supports http with nodejs should support HTTP protocol",
+          "supports http with nodejs should support HTTP proxies",
+          "supports http with nodejs should support HTTP proxy auth",
+          "supports http with nodejs should support HTTPS protocol",
+          "supports http with nodejs should support HTTPS proxies",
+          "supports http with nodejs should support HTTPS proxy set via env var",
+          "supports http with nodejs should support IPv4 literal strings",
+          "supports http with nodejs should support IPv6 literal strings",
+          "supports http with nodejs should support UTF8",
+          "supports http with nodejs should support basic auth",
+          "supports http with nodejs should support basic auth with a header",
+          "supports http with nodejs should support beforeRedirect",
+          "supports http with nodejs should support beforeRedirect and proxy with redirect",
+          "supports http with nodejs should support buffers",
+          "supports http with nodejs should support cancel",
+          "supports http with nodejs should support function as paramsSerializer value",
+          "supports http with nodejs should support max body length",
+          "supports http with nodejs should support max content length",
+          "supports http with nodejs should support max content length for redirected",
+          "supports http with nodejs should support max redirects",
+          "supports http with nodejs should support proxy auth from env",
+          "supports http with nodejs should support proxy auth with header",
+          "supports http with nodejs should support proxy set via env var",
+          "supports http with nodejs should throw an error if http server that aborts a chunked request",
+          "supports http with nodejs should throw an error if the timeout property is not parsable as a number",
+          "supports http with nodejs should use proxy for domains not in no_proxy",
+          "supports http with nodejs should wrap HTTP errors and keep stack",
+          "supports http with nodejs should wrap interceptor errors and keep stack",
+          "supports http with nodejs streams should destroy the response stream with an error on request stream destroying",
+          "supports http with nodejs streams should pass errors for a failed stream",
+          "supports http with nodejs streams should support streams"
+        ],
+        "wall_s": 0.893
+      },
+      "agree_verdict": false,
+      "agree_fails": false
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_change__w4po2sxu",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.493
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.232
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_change__w4po2sxu",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.471
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.229
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_change_const__m3jmbsxs",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.512
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.219
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_change_const__m3jmbsxs",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.406
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.216
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_swap__vfhphmq5",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.546
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.224
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_op_swap__vfhphmq5",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.416
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.235
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_assign__8lp7hjno",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/specs/xsrf.spec.js",
+        "test/unit/core/AxiosHeaders.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.596
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.235
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_assign__8lp7hjno",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/specs/xsrf.spec.js",
+        "test/unit/core/AxiosHeaders.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.517
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.223
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_assign__d9wp7rb3",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/unit/adapters/http.js",
+        "test/unit/regression/SNYK-JS-AXIOS-1038255.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": false,
+        "passed": true,
+        "rc": 0,
+        "passes": 132,
+        "fails": [],
+        "wall_s": 72.781
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": false,
+        "passed": false,
+        "rc": 116,
+        "passes": 16,
+        "fails": [
+          "supports fetch with nodejs progress download should support download progress capturing",
+          "supports fetch with nodejs progress upload should not fail with get method",
+          "supports fetch with nodejs progress upload should support upload progress capturing",
+          "supports fetch with nodejs request aborting should be able to abort the request stream",
+          "supports fetch with nodejs request aborting should be able to abort the response stream",
+          "supports fetch with nodejs responses should support arraybuffer response type",
+          "supports fetch with nodejs responses should support blob response type",
+          "supports fetch with nodejs responses should support formData response type",
+          "supports fetch with nodejs responses should support json response type",
+          "supports fetch with nodejs responses should support stream response type",
+          "supports fetch with nodejs responses should support text response type",
+          "supports fetch with nodejs should combine baseURL and url",
+          "supports fetch with nodejs should get response headers",
+          "supports fetch with nodejs should support a timeout",
+          "supports fetch with nodejs should support basic auth",
+          "supports fetch with nodejs should support params",
+          "supports fetch with nodejs should support stream.Readable as a payload",
+          "supports http with nodejs Blob should support Blob",
+          "supports http with nodejs DNS should support a custom DNS lookup function",
+          "supports http with nodejs DNS should support a custom DNS lookup function (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function that returns only IP address (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry (async)",
+          "supports http with nodejs DNS should support a custom DNS lookup function with address entry passing",
+          "supports http with nodejs FormData SpecCompliant FormData should allow passing FormData",
+          "supports http with nodejs FormData form-data instance (https://www.npmjs.com/package/form-data) should allow passing FormData",
+          "supports http with nodejs Rate limit should support download rate limit",
+          "supports http with nodejs Rate limit should support upload rate limit",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail if response content-length header is missing (GZIP)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms GZIP decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms GZIP decompression should support decompression",
+          "supports http with nodejs compression algorithms br decompression should not fail if response content-length header is missing (br)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms br decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms br decompression should support decompression",
+          "supports http with nodejs compression algorithms compress decompression should not fail if response content-length header is missing (compress)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms compress decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms compress decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate decompression should support decompression",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail if response content-length header is missing (deflate)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms deflate-raw decompression should support decompression",
+          "supports http with nodejs compression algorithms gzip decompression should not fail if response content-length header is missing (gzip)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)",
+          "supports http with nodejs compression algorithms gzip decompression should not fail with chunked responses (without Content-Length header)",
+          "supports http with nodejs compression algorithms gzip decompression should support decompression",
+          "supports http with nodejs compression should support disabling automatic decompression of response data",
+          "supports http with nodejs compression should support gunzip error handling",
+          "supports http with nodejs compression should support transparent gunzip",
+          "supports http with nodejs progress download should support download progress capturing",
+          "supports http with nodejs progress upload should support upload progress capturing",
+          "supports http with nodejs request aborting should be able to abort the response stream",
+          "supports http with nodejs should able to cancel multiple requests with CancelToken",
+          "supports http with nodejs should allow passing JSON",
+          "supports http with nodejs should allow passing JSON with BOM",
+          "supports http with nodejs should allow the Content-Length header to be overridden",
+          "supports http with nodejs should allow the User-Agent header to be overridden",
+          "supports http with nodejs should combine baseURL and url",
+          "supports http with nodejs should display error while parsing params",
+          "supports http with nodejs should not pass through disabled proxy",
+          "supports http with nodejs should not redirect",
+          "supports http with nodejs should not use proxy for domains in no_proxy",
+          "supports http with nodejs should omit a user-agent if one is explicitly disclaimed",
+          "supports http with nodejs should parse the timeout property",
+          "supports http with nodejs should preserve the HTTP verb on redirect",
+          "supports http with nodejs should properly support default max body length (follow-redirects as well)",
+          "supports http with nodejs should provides a default User-Agent header",
+          "supports http with nodejs should re-evaluate proxy on redirect when proxy set via env var",
+          "supports http with nodejs should redirect",
+          "supports http with nodejs should respect the timeout property",
+          "supports http with nodejs should respect the timeoutErrorMessage property",
+          "supports http with nodejs should return malformed URL",
+          "supports http with nodejs should return unsupported protocol",
+          "supports http with nodejs should supply a user-agent if one is not specified",
+          "supports http with nodejs should support HTTP protocol",
+          "supports http with nodejs should support HTTP proxies",
+          "supports http with nodejs should support HTTP proxy auth",
+          "supports http with nodejs should support HTTPS protocol",
+          "supports http with nodejs should support HTTPS proxies",
+          "supports http with nodejs should support HTTPS proxy set via env var",
+          "supports http with nodejs should support IPv4 literal strings",
+          "supports http with nodejs should support IPv6 literal strings",
+          "supports http with nodejs should support UTF8",
+          "supports http with nodejs should support basic auth",
+          "supports http with nodejs should support basic auth with a header",
+          "supports http with nodejs should support beforeRedirect",
+          "supports http with nodejs should support beforeRedirect and proxy with redirect",
+          "supports http with nodejs should support buffers",
+          "supports http with nodejs should support cancel",
+          "supports http with nodejs should support function as paramsSerializer value",
+          "supports http with nodejs should support max body length",
+          "supports http with nodejs should support max content length",
+          "supports http with nodejs should support max content length for redirected",
+          "supports http with nodejs should support max redirects",
+          "supports http with nodejs should support proxy auth from env",
+          "supports http with nodejs should support proxy auth with header",
+          "supports http with nodejs should support proxy set via env var",
+          "supports http with nodejs should throw an error if http server that aborts a chunked request",
+          "supports http with nodejs should throw an error if the timeout property is not parsable as a number",
+          "supports http with nodejs should use proxy for domains not in no_proxy",
+          "supports http with nodejs should wrap HTTP errors and keep stack",
+          "supports http with nodejs should wrap interceptor errors and keep stack",
+          "supports http with nodejs streams should destroy the response stream with an error on request stream destroying",
+          "supports http with nodejs streams should pass errors for a failed stream",
+          "supports http with nodejs streams should support streams"
+        ],
+        "wall_s": 0.95
+      },
+      "agree_verdict": false,
+      "agree_fails": false
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_cond__sd3pmdoi",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.607
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.338
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_remove_cond__sd3pmdoi",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.571
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.349
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_ternary_swap__jetdbdqz",
+      "repo": "axios",
+      "mode": "buggy",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.571
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.335
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "axios__axios.ef36347f.func_pm_ternary_swap__jetdbdqz",
+      "repo": "axios",
+      "mode": "golden",
+      "test_files": [
+        "test/unit/adapters/fetch.js",
+        "test/specs/helpers/buildURL.spec.js",
+        "test/unit/adapters/http.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.548
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.326
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "iamkun__dayjs.c8a26460.func_pm_remove_ternary__yuewbuu5",
+      "repo": "dayjs",
+      "mode": "buggy",
+      "test_files": [
+        "test/timezone.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": false,
+        "passed": true,
+        "rc": 0,
+        "passes": 6,
+        "fails": [],
+        "wall_s": 2.531
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": false,
+        "passed": false,
+        "rc": 1,
+        "passes": 4,
+        "fails": [
+          "Add Time days (DST)",
+          "Diff (DST)"
+        ],
+        "wall_s": 2.49
+      },
+      "agree_verdict": false,
+      "agree_fails": false
+    },
+    {
+      "instance_id": "emotion-js__emotion.b882bcba.func_pm_op_swap__e70z5zup",
+      "repo": "emotion",
+      "mode": "buggy",
+      "test_files": [
+        "packages/css/test/inject-global.test.js",
+        "packages/babel-plugin/__tests__/css-requires-options.js",
+        "packages/native/test/native-css.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 3.513
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 1,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 3.721
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    },
+    {
+      "instance_id": "websockets__ws.726c3732.func_pm_arg_swap__4l739azq",
+      "repo": "ws",
+      "mode": "buggy",
+      "test_files": [
+        "test/create-websocket-stream.test.js"
+      ],
+      "docker": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 7,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.552
+      },
+      "nodelite": {
+        "ok": true,
+        "exception": true,
+        "passed": false,
+        "rc": 7,
+        "passes": 0,
+        "fails": [],
+        "wall_s": 0.295
+      },
+      "agree_verdict": false,
+      "agree_fails": true
+    }
+  ],
+  "verified_rl_tasks": 98,
+  "transcripts": []
+}

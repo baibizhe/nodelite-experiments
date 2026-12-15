@@ -1,0 +1,557 @@
+%%%%%%%% ICML 2027 SUBMISSION: NODELITE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Initial blind submission style for ICML 2027
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\icmltitlerunning{NodeLite: Container-Free CoW Sandboxing and Pipelined Prep for JS/TS SWE Agent RL}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{NodeLite: Container-Free Copy-on-Write Sandboxing and Pipelined\\
+    Environment Preparation for JS/TS Software Engineering Agent RL}
+
+  \icmlsetsymbol{equal}{*}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author(s)}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+
+  \icmlkeywords{Reinforcement Learning, Software Engineering Agents, JavaScript, TypeScript, Sandboxing, OverlayFS, Systems for ML, ICML}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Reinforcement learning (RL) for software engineering (SWE) agents relies heavily on isolated, executable environments for multi-turn rollouts and test-based rewards. While recent container-free sandboxes alleviate Docker overhead for Python repositories by unpacking pre-cached virtual environment tarballs, JavaScript and TypeScript (JS/TS) ecosystems break this paradigm: projects span heterogeneous package managers (npm, pnpm, Yarn Classic/Berry, Bun), multi-root dependency topologies, install-time code generation, and \texttt{node\_modules} trees averaging 72{,}829 small files (up to 250{,}086) that trigger severe I/O bottlenecks under per-rollout decompression. We present \textbf{NodeLite}, a container-free execution and preparation framework tailored for JS/TS SWE agent RL. NodeLite captures immutable \emph{prepared views}---preserving native package-manager dependency layouts alongside build-time generated overlays---and attaches them to isolated rollouts in $O(1)$ time (2--8\,ms) via Copy-on-Write OverlayFS (supporting both privileged execution servers and rootless user-namespace clusters via \texttt{bwrap}), eliminating per-rollout copying while guaranteeing write isolation. To further hide cold environment installation overhead across batches, NodeLite pairs native one-pass installation with bounded background \emph{pipelined preparation} overlapped with foreground execution. Across all 64 SWE-smith JS/TS repositories (11{,}105 tasks), NodeLite reduces persistent storage to 46.6\% of actual Docker \texttt{overlay2} usage (48.5\,GB vs.\ 104.1\,GB; 39.0\% of 124.5\,GB virtual image size), cuts concurrent 64-environment preparation latency by 6.15$\times$ over Docker and 35.3$\times$ over tarball-based MiniSandbox-JS (10.4$\times$ faster batch wall-clock; 21.0$\times$ under rootless \texttt{bwrap} at $N{=}128$), and accelerates cold-start FIFO batches by 1.37$\times$--1.58$\times$ over on-demand reuse. Integrated into end-to-end on-policy GRPO RL on Qwen2.5-Coder-3B and 7B, NodeLite cuts live environment preparation latency by 2.18$\times$--2.91$\times$ while achieving 100.0\% agreement on real LLM-generated patches and 0 unexplained verification discrepancies against official Docker evaluators.
+\end{abstract}
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+% =========================================================================
+
+Reinforcement learning (RL) with verifiable execution feedback has emerged as a primary driver of capability in large language model (LLM) software engineering (SWE) agents \citep{jimenez2024swebench,yang2024sweagent,luo2025deepswe,wei2025swerl}. Training and evaluating such agents require spawning dozens to hundreds of parallel, isolated execution environments per RL update so that agents can edit repositories, invoke build tools, and run test suites to obtain reward signals \citep{pan2025swegym,cao2025skyrl}. Conventionally, each task or repository relies on a dedicated container image (e.g., Docker), incurring heavy image storage, container startup/teardown latency, and strict container-daemon privileges that are unavailable on most shared academic GPU clusters \citep{yuan2026sweminisandbox}.
+
+Recently, SWE-MiniSandbox \citep{yuan2026sweminisandbox} demonstrated that container-free RL is viable for \emph{Python} SWE tasks by replacing containers with per-instance mount namespaces, \texttt{chroot}, and pre-packed \texttt{venv} \texttt{tar.gz} caches. However, extending container-free RL beyond Python to \textbf{JavaScript and TypeScript (JS/TS)}---one of the largest real-world software ecosystems represented in SWE-smith \citep{yang2025swesmith}, Multi-SWE-bench \citep{zan2025multiswebench}, and SWE-PolyBench \citep{rashid2025swepolybench}---exposes three structural bottlenecks that Python-centric designs do not solve:
+
+\begin{enumerate}
+  \item \textbf{Heterogeneous, multi-root, build-coupled environments.} Whereas a Python environment is largely captured by $(\text{repo}, \text{venv}, \text{terminal})$, a JS/TS environment comprises Node/ABI, package manager and version, lockfiles, multi-root \texttt{node\_modules}, and install-time build artifacts. Real repositories use five incompatible package managers (npm, pnpm, Yarn Classic v1, Yarn Berry v2+, Bun), contain multiple dependency roots (e.g., root server plus \texttt{client/}), and execute lifecycle/codegen scripts (e.g., \texttt{nuxt generate}, \texttt{preconstruct}) during installation whose generated files live outside \texttt{node\_modules}.
+  \item \textbf{The \texttt{node\_modules} small-file I/O cliff.} Across all 64 SWE-smith JS/TS repositories, we measure a median of 43{,}447 and a mean of 72{,}829 files inside \texttt{node\_modules} (ranging up to 250{,}086 files in a single repository). Decompressing and deleting a \texttt{tar.gz} archive per rollout saturates disk metadata I/O and inode/file-descriptor limits even at moderate concurrency---a failure mode already visible in SWE-MiniSandbox's single-node degradation, where the authors noted overlay filesystems as open future work \citep{yuan2026sweminisandbox}. Meanwhile, naive hardlink attachment (\texttt{cp -al}) avoids copying bytes but shares inodes across rollouts, which we empirically show causes immediate cross-rollout write contamination.
+  \item \textbf{Cold preparation stalls and cluster privilege barriers.} Preparing JS/TS environments on demand requires network fetches, unpacking, and build scripts taking tens of seconds per repository profile, blocking foreground evaluation or rollout batches. Yet attempting to amortize this via an eager cross-task content-addressed store (CAS) introduces heavy upfront barriers and redundant materialization passes. Furthermore, shared GPU clusters commonly disable both Docker daemons and privileged \texttt{unshare}/\texttt{chroot}, leaving researchers without a drop-in container-free option.
+\end{enumerate}
+
+To overcome these bottlenecks, we design and evaluate \textbf{NodeLite}, a container-free execution and environment preparation framework for JS/TS SWE agent RL. NodeLite rests on three synergistic design principles:
+\begin{itemize}
+  \item \textbf{Immutable Prepared Views with Copy-on-Write (CoW) OverlayFS Sandboxing.} Each unique repository profile is materialized once using its native package manager and install commands, capturing both every dependency root's \texttt{node\_modules} and a deterministic diff overlay of install-time generated artifacts. At rollout launch, NodeLite mounts the prepared view as a read-only lower layer beneath a per-rollout private writable upper layer via kernel OverlayFS, achieving $O(1)$ attachment latency (2--8\,ms) and strict write isolation. Crucially, NodeLite supports both privileged execution servers (\texttt{mount -t overlay}) and \emph{rootless} execution on unprivileged GPU clusters via Bubblewrap (\texttt{bwrap --overlay-src/--overlay}).
+  \item \textbf{One-Pass Native Pipelined Preparation (P2).} Rather than introducing an eager global CAS barrier or local registry proxy---which we empirically show adds extra passes that fail to beat native package managers under strict cold-start accounting---NodeLite uses native package managers to download and build prepared views in one pass, while overlapping bounded background preparation workers ($k{=}2$) with foreground task execution in first-need order.
+  \item \textbf{Seamless RL Integration and Decoupled Execution.} NodeLite implements a drop-in execution backend compatible with multi-turn SWE agents \citep{yang2024sweagent} and on-policy RL frameworks \citep{cao2025skyrl}, supporting both co-located rootless execution and a decoupled GPU-trainer $\leftrightarrow$ CPU-sandbox architecture over HTTP/443.
+\end{itemize}
+
+\textbf{Contributions.} In summary, this paper makes four contributions:
+\begin{enumerate}
+  \item \textbf{Container-free CoW sandbox for JS/TS SWE RL.} We formulate \emph{prepared views} (multi-root \texttt{node\_modules} + generated overlays) and couple them with kernel OverlayFS (including rootless \texttt{bwrap} support) for $O(1)$ rollout attachment and verified write isolation without containers.
+  \item \textbf{Pipelined native preparation and empirical falsification of heavier alternatives.} We show that overlapping native one-pass view preparation with foreground execution yields consistent 1.37$\times$--1.58$\times$ cold-start batch speedups over on-demand reuse across paired repeats and multi-seed queues, and we provide controlled ablations explaining why eager/pipelined CAS prefetching, sub-profile Resource Graphs, and CostDB background re-dispatching fail to yield additional end-to-end gains on distinct-repository JS/TS workloads.
+  \item \textbf{Large-scale efficiency and concurrency gains.} Across all 64 SWE-smith JS/TS repositories (11{,}105 tasks), NodeLite cuts persistent storage to 46.6\% of actual Docker \texttt{overlay2} usage (48.5\,GB vs.\ 104.1\,GB), speeds up 64-environment concurrent setup by 6.15$\times$ over Docker and 35.3$\times$ over tarball-based MiniSandbox-JS (10.4$\times$ faster batch wall-clock), and scales cleanly to 256 rootless \texttt{bwrap} environments where tarball unpacking collapses.
+  \item \textbf{End-to-end RL training and evaluation parity.} Integrated with on-policy GRPO RL on Qwen2.5-Coder-3B and 7B, NodeLite cuts live parallel environment preparation time by 2.18$\times$--2.91$\times$ while preserving closely aligned reward trajectories ($|\text{Reward MD}| \le 0.028$), 100.0\% agreement on 65 real LLM-generated patches, and 0 unexplained discrepancies across 240 paired Docker vs.\ NodeLite audits.
+\end{enumerate}
+
+% =========================================================================
+\section{Related Work}
+\label{sec:related}
+% =========================================================================
+
+\paragraph{SWE Agent Frameworks and RL Pipelines.}
+SWE-bench \citep{jimenez2024swebench} established repository-level issue resolution as a standard testbed, extended to multilingual and JS/TS repositories by Multi-SWE-bench \citep{zan2025multiswebench} and SWE-PolyBench \citep{rashid2025swepolybench}. Agent harnesses such as SWE-agent/SWE-Rex \citep{yang2024sweagent} and OpenHands \citep{wang2025openhands}, combined with distributed RL frameworks such as SkyRL \citep{cao2025skyrl} and recipes like DeepSWE \citep{luo2025deepswe} and SWE-RL \citep{wei2025swerl}, rely on execution-based test rewards. Most pipelines run one container per rollout, making container image storage, startup latency, and orchestration privileges primary scaling bottlenecks.
+
+\paragraph{Scaling SWE Datasets and Execution Environments.}
+SWE-Gym \citep{pan2025swegym} builds per-task container images ($\sim$6\,TB for 2.4k tasks). SWE-smith \citep{yang2025swesmith} shares one base container image across synthetic bugs in the same repository (295\,GB for 50k Python tasks, plus 64 JS/TS repositories spanning 11{,}105 tasks), while SWE-Mirror \citep{wang2025swemirror}, R2E-Gym \citep{jain2025r2egym}, and SWE-rebench \citep{badertdinov2025swerebench} further improve task synthesis and image reuse. Moving beyond containers, SWE-MiniSandbox \citep{yuan2026sweminisandbox} introduced mount-namespace + \texttt{chroot} sandboxing with \texttt{tar.gz}-cached Python \texttt{venv}s, reducing storage to $\sim$5\% and environment prep time to $\sim$25\% of Docker. However, SWE-MiniSandbox is Python-only, relies on privileged isolation primitives, and suffers I/O saturation under high concurrency due to per-rollout tarball decompression. NodeLite addresses these exact limitations for the far more complex JS/TS ecosystem via CoW OverlayFS prepared views, rootless \texttt{bwrap} execution, and pipelined native preparation.
+
+% =========================================================================
+\section{Preliminaries and JS/TS Environment Challenges}
+\label{sec:prelim}
+% =========================================================================
+
+\paragraph{Problem Formulation.}
+Consider a batch or RL rollout stream of SWE tasks $\mathcal{T} = (t_1, t_2, \dots, t_N)$. Each task $t_i$ is associated with a repository \emph{profile} $p(t_i)$, a code patch (or interactive agent session starting from a clean base commit), and a verification test suite. In JS/TS repositories, a profile identity is not merely a repository name, but a tuple:
+\begin{equation}
+  \begin{aligned}
+    \kappa(p) = H\Big(&\text{repo}, \text{commit}, \text{Node/ABI}, \text{PM/ver}, \\
+                      &\{\text{root}_r, \text{lock}_r, \text{cmd}_r\}_{r=1}^{R}\Big),
+  \end{aligned}
+  \label{eq:profile_key}
+\end{equation}
+where $R \ge 1$ denotes the number of dependency roots (e.g., repository root ``\texttt{.}'' and a sub-package \texttt{client/}), $\text{lock}_r$ is the cryptographic digest of the authoritative lockfile and \texttt{package.json} at root $r$, and $\text{cmd}_r$ is the native installation and build command sequence.
+
+\paragraph{Why Python Sandboxing Fails on JS/TS.}
+Across all 64 SWE-smith JS/TS profiles (11{,}105 tasks spanning npm, Yarn Classic/Berry, pnpm, and Bun), three structural properties distinguish JS/TS from Python:
+\begin{itemize}
+  \item \textbf{Small-file explosion:} Measured across all 64 official SWE-smith JS/TS images, \texttt{node\_modules} trees contain 5{,}743 to 250{,}086 files per profile (p25: 23{,}364; median: 43{,}447; mean: 72{,}829; p75: 114{,}247; $\sim$4.66M files total). Packing, decompressing, and deleting \texttt{tar.gz} archives per rollout causes extreme metadata and write amplification, triggering inode exhaustion (\texttt{ENOSPC} on 1M-inode \texttt{tmpfs} at $N{=}32$) and file-descriptor collapse (\texttt{EMFILE} at $N{=}256$).
+  \item \textbf{Non-\texttt{node\_modules} install side effects:} Native installation commands routinely write generated files into the source tree (e.g., \texttt{audiobookshelf}'s \texttt{cd client \&\& npm ci \&\& npm run generate} creating \texttt{.nuxt}/\texttt{.output}, or \texttt{preconstruct} build outputs). Caching only \texttt{node\_modules} causes test failures.
+  \item \textbf{Strict lockfile and package-manager semantics:} Package managers enforce distinct resolution and layout rules (npm hoisting, pnpm symlink trees, Yarn Berry PnP/cache, repository \texttt{.npmrc} flags such as \texttt{package-lock=false}). Re-implementing or bypassing native PMs risks subtle dependency mismatches.
+\end{itemize}
+
+% =========================================================================
+\section{Method: NodeLite}
+\label{sec:method}
+% =========================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_arch.pdf}
+  \caption{Overview of the NodeLite architecture. NodeLite decouples immutable \emph{prepared views} from per-rollout writable state via Copy-on-Write OverlayFS (supporting both privileged and rootless \texttt{bwrap} modes) and overlaps native one-pass environment preparation with foreground execution and decoupled on-policy RL.}
+  \label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} illustrates the overall architecture of NodeLite. Below we detail its three core components and its integration into distributed RL training.
+
+\subsection{Immutable Prepared-View Capture}
+\label{sec:prepared_view}
+
+Rather than storing bulky container images or re-running installation for every rollout, NodeLite builds each profile $p$ \emph{once} using its native Node.js runtime and package manager, then freezes the resulting filesystem state into an immutable \textbf{Prepared View} $V(\kappa(p))$:
+\begin{enumerate}
+  \item \textbf{Pre-install snapshot:} NodeLite copies a clean git checkout of the profile's exact commit into a staging directory (initializing a lightweight local git repo when install lifecycle hooks such as \texttt{husky} require \texttt{.git}) and hashes all source files.
+  \item \textbf{Native one-pass install:} NodeLite invokes the profile's exact native install commands across all $R$ dependency roots in order, injecting pinned Node/PM binaries on \texttt{PATH} and canonical lockfiles only when a repository lacks an upstream lockfile (e.g., \texttt{ws}).
+  \item \textbf{Multi-root and overlay capture:} Upon exit code 0, NodeLite captures (a) every root's \texttt{node\_modules} tree under \texttt{view/roots/<root>/node\_modules} and (b) every source-tree file created or modified during installation under \texttt{view/overlay/}, together with a signed \texttt{manifest.json}.
+  \item \textbf{Atomic single-flight publication:} The view is staged in a temporary directory, verified for all required roots, and atomically renamed into the view store. Concurrent requests for the same key $\kappa(p)$ coalesce onto a single build future; failed builds leave no partial ready state and cleanly permit retries.
+\end{enumerate}
+
+\subsection{Copy-on-Write OverlayFS Sandbox (Privileged \& Rootless)}
+\label{sec:cow_sandbox}
+
+To launch an isolated rollout for task $t_i$ whose profile view $V(\kappa(p(t_i)))$ is ready, NodeLite eliminates both container startup and per-rollout \texttt{node\_modules} copying:
+
+\begin{itemize}
+  \item \textbf{Workspace assembly via CoW OverlayFS:} For each rollout, NodeLite constructs a private writable directory containing an isolated XFS-reflink copy of the clean repository source and \texttt{view/overlay/} files, and mounts each root's immutable \texttt{node\_modules} via Linux \textbf{OverlayFS}:
+  \begin{equation}
+    \begin{aligned}
+      \texttt{lowerdir} &= V_{\text{nm}}(\kappa), \\
+      \texttt{upperdir} &= W_{\text{rollout}}^{\text{up}}, \quad \texttt{workdir} = W_{\text{rollout}}^{\text{wk}}.
+    \end{aligned}
+    \label{eq:overlay}
+  \end{equation}
+  Reads traverse directly to the shared page-cached read-only \texttt{lowerdir} with zero byte duplication; any write, deletion, or \texttt{npm install} performed by an RL agent triggers kernel Copy-on-Write strictly inside $W_{\text{rollout}}^{\text{up}}$. Upon rollout completion, unmounting and deleting $W_{\text{rollout}}^{\text{up}}$ restores complete cleanliness in milliseconds with zero cross-rollout contamination.
+  \item \textbf{Process and environment isolation:} Each rollout runs inside isolated PID and mount namespaces (\texttt{unshare --pid --fork --mount-proc}) with private \texttt{\$HOME}, \texttt{\$TMPDIR}, and \texttt{XDG\_CACHE\_HOME}, sharing read-only Node/PM toolchains.
+  \item \textbf{Dual privilege modes (Root \& Rootless):} On dedicated execution servers with \texttt{CAP\_SYS\_ADMIN}, NodeLite invokes kernel \texttt{mount -t overlay} and \texttt{unshare} directly. On shared academic GPU clusters where Docker daemons and raw \texttt{mount} are restricted, NodeLite transparently falls back to \textbf{Bubblewrap} (\texttt{bwrap} with \texttt{--unshare-pid}, \texttt{--overlay-src}, and \texttt{--overlay}), achieving genuine kernel OverlayFS CoW isolation with \emph{zero root privileges}.
+\end{itemize}
+
+\subsection{Pipelined Native Environment Preparation (P2)}
+\label{sec:p2_pipeline}
+
+When a batch of tasks $\mathcal{T}$ arrives from a cold or partially warm state, waiting to prepare each unseen profile synchronously on demand stalls foreground execution. Let $a_i$ be the time task $t_i$ reaches execution and $r_{p(t_i)}$ be the time its prepared view becomes ready; the foreground wait caused by environment unavailability is $\max(0, r_{p(t_i)} - a_i)$.
+
+NodeLite applies \textbf{Pipelined Native Preparation (P2)}:
+\begin{enumerate}
+  \item \textbf{First-task priority:} The first profile $p(t_1)$ is prepared synchronously so foreground execution begins immediately without waiting for an eager all-profile barrier.
+  \item \textbf{Bounded background workers:} Once $p(t_1)$ is ready, NodeLite dispatches unseen future profiles to $k$ background builder workers (default $k{=}2$, bounded to prevent CPU/disk contention with foreground test execution) strictly in \emph{first-need order} along the queue.
+  \item \textbf{Native one-pass path:} Background workers invoke native npm/Yarn/pnpm/Bun directly against upstream registries while sharing a per-run native package cache, producing reusable prepared views in a single pass.
+\end{enumerate}
+
+\paragraph{Why not a dedicated CAS/proxy or complex cost-based scheduler?}
+Early in our design, we also evaluated three natural extensions: (i) a Cross-Task Dependency Prefetcher (\textbf{CTDP}) with global tarball CAS and local registry proxy, (ii) a sub-profile \textbf{Resource Graph (RG)} reusing individual dependency roots across profiles, and (iii) a \textbf{CostDB} background/foreground scheduler predicting transition latencies. As we verify through controlled ablations in Section~\ref{sec:exp_ablation}, on realistic distinct-repository JS/TS workloads, CAS/proxy layers add extra materialization overhead without beating native one-pass P2, sub-profile root sharing yields zero cross-profile hits across distinct repositories, and under tight cache budgets a 1-bit \emph{same-profile-first} rule already captures virtually all locality gains.
+
+\subsection{RL Integration and Decoupled Execution}
+\label{sec:rl_integration}
+
+To support shared academic GPU clusters lacking container permissions for fair Docker baselines, NodeLite exposes a lightweight FastAPI/HTTP execution server over port 443 with keep-alive connections and token authentication. The server presents an identical batch REST interface (\texttt{/batch/create}, \texttt{/batch/exec}, \texttt{/batch/evaluate}, \texttt{/batch/close}) for both \texttt{backend=docker} and \texttt{backend=nodelite}, allowing GPU trainers to drive either backend on the exact same remote CPU server with negligible RPC latency ($\sim$46\,ms RTT vs.\ tens of seconds per multi-turn rollout).
+
+% =========================================================================
+\section{Experiments}
+\label{sec:experiments}
+% =========================================================================
+
+We organize our evaluation into five core experiments mirroring and extending SWE-MiniSandbox \citep{yuan2026sweminisandbox}:
+\begin{enumerate}
+  \item \textbf{Exp.\ 1 (Storage Footprint, Table~\ref{tab:storage}):} Real disk accounting across all 64 SWE-smith JS/TS official images (11{,}105 tasks) and the W30 8-profile native subset (1{,}315 tasks).
+  \item \textbf{Exp.\ 2 (End-to-End RL Training, Tables~\ref{tab:rl_main}--\ref{tab:rl_breakdown}, Fig.~\ref{fig:timeline}):} On-policy GRPO RL training on Qwen2.5-Coder-3B and 7B comparing official Docker vs.\ NodeLite in preparation speed, rollout latency, reward alignment, and official Docker evaluation.
+  \item \textbf{Exp.\ 3 (Concurrency Scalability, Table~\ref{tab:scalability}, Fig.~\ref{fig:breakdown}):} Stress testing 16--128 parallel environments on a 32-core server against Official Docker and MiniSandbox-JS (Tarball), plus 16--256 rootless \texttt{bwrap} scaling on an unprivileged 64-core GPU host.
+  \item \textbf{Exp.\ 4 (Pipelined Preparation \& Design Ablations, Table~\ref{tab:ablation}, Fig.~\ref{fig:timeline}):} Controlled cold-start ablations of P2 vs.\ on-demand reuse, CTDP variants (P3-R/P6/P7/P8), multi-seed queues, Resource Graph (RG), CostDB scheduling, and cache-constrained ordering.
+  \item \textbf{Exp.\ 5 (Evaluation Fidelity \& Write Isolation, Table~\ref{tab:eval_agreement}, Fig.~\ref{fig:case_study}):} Verification agreement between Official Docker and NodeLite across 65 real LLM-generated patches and 240 paired buggy/golden task audits, plus a 5-case write-isolation and cache-coherence suite.
+\end{enumerate}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Datasets and Workloads.}
+We evaluate on \textbf{SWE-smith JS/TS} \citep{yang2025swesmith}: all 64 official JS/TS repository profiles spanning 11{,}105 tasks (\texttt{swebench/swesmith.x86\_64.*}) for full-corpus storage and \texttt{node\_modules} profiling; and the \textbf{W30} 8-profile multi-PM benchmark suite (\texttt{axios}, \texttt{dayjs}, \texttt{ws}, \texttt{async}, \texttt{audiobookshelf} [2-root + Nuxt codegen], \texttt{redux-saga} [Yarn Classic v1], \texttt{emotion} [Yarn Berry v3], \texttt{pdfkit} [Yarn Berry v4], covering 1{,}315 SWE-smith tasks) for deep concurrency, pipelined cold-start ablations, evaluation fidelity auditing, and end-to-end RL training.
+
+\paragraph{Hardware and Decoupled Fair Setup.}
+To ensure an exact apples-to-apples comparison between Docker and NodeLite under identical CPU, memory, filesystem, and network conditions, all privileged benchmarks and RL environment execution run on a dedicated 32-vCPU Xeon Gold 6266C, 62\,GiB RAM (+32\,GiB swap), 2\,TB XFS (\texttt{reflink=1, ftype=1}) SSD server (\texttt{Ubuntu 24.04}, Linux 6.8, Docker 29.1.3 + native OverlayFS). Rootless \texttt{bwrap --overlay} portability is evaluated on an unprivileged 64-core, 247\,GiB RAM, 4$\times$RTX~4090 NVMe host with zero root privileges. End-to-end GRPO RL training runs on NVIDIA A100-SXM4-80GB GPUs communicating with the 32-core execution server over HTTP/443 (measured RTT 46\,ms); Docker and NodeLite RL runs execute strictly sequentially with zero cross-run contention.
+
+\paragraph{Baselines.}
+We compare NodeLite against:
+\begin{itemize}
+  \item \textbf{Docker (Official)}: Per-rollout container pipeline using official \texttt{swebench/swesmith.x86\_64.*} images with \texttt{--init} and clean \texttt{docker rm -f} teardown.
+  \item \textbf{MiniSandbox-JS (Tarball)}: Direct adaptation of SWE-MiniSandbox \citep{yuan2026sweminisandbox} to JS/TS, packing each profile's multi-root \texttt{node\_modules} and overlays into \texttt{tar.gz} archives and decompressing per rollout inside \texttt{unshare --pid} (or rootless \texttt{bwrap}) with a bounded I/O semaphore ($16$).
+  \item \textbf{NodeLite-OnDemand (P0-R)} vs.\ \textbf{NodeLite-Pipelined (P2-R, Ours)}: CoW OverlayFS prepared views built synchronously on first demand vs.\ overlapped with $k{=}2$ background native-PM workers.
+  \item \textbf{CAS / Graph / CostDB Variants (Ablations)}: CTDP-Eager (P3-R, P6), CTDP-PerProfile (P7), CTDP-OnePassProxy (P8), Resource Graph (J2), and CostDB schedulers (J3, C4).
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\subsection{Exp.\ 1: Storage Consumption}
+\label{sec:exp_storage}
+
+\begin{table}[t]
+  \caption{Measured persistent storage across all 64 SWE-smith JS/TS official images (11{,}105 tasks) and the 8-profile W30 subset (1{,}315 tasks). NodeLite includes uncompressed ready-to-mount views, clean repo checkouts, and shared Node 18/20/22 + PM toolchains (0.65\,GB).}
+  \label{tab:storage}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{llrrrc}
+    \toprule
+    \textbf{Method} & \textbf{Dataset} & \textbf{\#Tasks} & \textbf{\#Prof.} & \textbf{Storage} & \textbf{/Task} \\
+    \midrule
+    Docker (Virtual Sum) & SWE-smith JS/TS & 11.1k & 64 & 124.5\,GB & 11.21\,MB \\
+    Docker (Actual \texttt{overlay2}) & SWE-smith JS/TS & 11.1k & 64 & 104.1\,GB & 9.37\,MB \\
+    MiniSandbox-JS (Tarball) & SWE-smith JS/TS & 11.1k & 64 & 15.6\,GB & 1.41\,MB \\
+    \textbf{NodeLite (Prepared Views)} & SWE-smith JS/TS & 11.1k & 64 & \textbf{48.5\,GB} & \textbf{4.37\,MB} \\
+    \midrule
+    Docker (Virtual Sum) & W30 Subset & 1{,}315 & 8 & 11.4\,GB & 8.70\,MB \\
+    MiniSandbox-JS (Tarball) & W30 Subset & 1{,}315 & 8 & 1.86\,GB & 1.41\,MB \\
+    \textbf{NodeLite (Prepared Views)} & W30 Subset & 1{,}315 & 8 & \textbf{4.05\,GB} & \textbf{3.08\,MB} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vskip -0.1in
+\end{table}
+
+Table~\ref{tab:storage} reports exact disk usage measured after pulling and extracting all 64 official SWE-smith JS/TS Docker images. Eliminating duplicated OS rootfs layers and PM caches cuts storage from 104.1\,GB actual Docker \texttt{overlay2} (124.5\,GB sum of virtual image sizes) to \textbf{48.5\,GB} (44.3\,GB views + 3.55\,GB clean sources + 0.65\,GB shared toolchains)---46.6\% of actual Docker storage (2.15$\times$ reduction, saving 55.6\,GB) and 39.0\% of virtual image size (2.57$\times$ reduction). On the 8-profile W30 subset, NodeLite uses 4.05\,GB (3.01\,GB native-built views) vs.\ 11.44\,GB Docker virtual size (35.4\%).
+
+Notably, unlike Python where OS layers dwarf tiny \texttt{venv}s, uncompressed \texttt{node\_modules} across 64 JS/TS repositories already totals 44.3\,GB ($\sim$692\,MB/repo mean, 4.66M files). While MiniSandbox-JS achieves smaller resting cache size via gzip compression (15.6\,GB; 11.4\,GB tarballs), it pays a severe runtime penalty: launching 128 parallel rollouts forces decompressing and deleting $\sim$89\,GB / 9.3M ephemeral files on every RL step (Section~\ref{sec:exp_scalability}). NodeLite intentionally trades 32.9\,GB of cheap resting SSD capacity for $O(1)$ zero-copy OverlayFS mounting.
+
+% -------------------------------------------------------------------------
+\subsection{Exp.\ 2: End-to-End RL Training Efficiency and Fidelity}
+\label{sec:exp_rl}
+
+\begin{table*}[t]
+  \caption{End-to-end on-policy GRPO RL training comparing Official Docker vs.\ NodeLite under identical seeds, task order, and LoRA hyperparameters on A100-80GB driving the 32-core execution server (3B: 12 steps $\times$ 64 parallel sandboxes = 768 trajectories; 7B: 6 steps $\times$ 32 parallel sandboxes = 192 trajectories). \textbf{Held-Out Pass@4} is evaluated strictly in the Official Docker Evaluator (Base $\rightarrow$ RL); \textbf{Train Resolve} shows Step 1 $\rightarrow$ peak/final batch resolve rate; \textbf{Reward MD} denotes mean training reward deviation (NodeLite $-$ Docker).}
+  \label{tab:rl_main}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Model / Backend} & \textbf{Held-Out Pass@4 (\%)} & \textbf{Train Reward (1st4 $\rightarrow$ Last4)} & \textbf{Reward MD} & \textbf{Env Prepare (s)} & \textbf{Avg Rollout (s)} \\
+    \midrule
+    Qwen2.5-Coder-3B -- Docker ($N{=}64$) & 12.5 $\rightarrow$ 12.5 & 0.065 $\rightarrow$ 0.065 & -- & 8.32 & 338.6 \\
+    Qwen2.5-Coder-3B -- \textbf{NodeLite} ($N{=}64$) & 12.5 $\rightarrow$ 8.3 & 0.046 $\rightarrow$ \textbf{0.096} & +0.010 & \textbf{3.82} (\textbf{2.18$\times$}) & \textbf{297.1} (-12.3\%) \\
+    \midrule
+    Qwen2.5-Coder-7B -- Docker ($N{=}32$) & 16.7 $\rightarrow$ 12.5 & 0.054 $\rightarrow$ 0.136 & -- & 5.61 & 158.5 \\
+    Qwen2.5-Coder-7B -- \textbf{NodeLite} ($N{=}32$) & 16.7 $\rightarrow$ \textbf{20.8} & 0.071 $\rightarrow$ \textbf{0.175} & +0.028 & \textbf{1.92} (\textbf{2.91$\times$}) & \textbf{151.7} (-4.3\%) \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vskip -0.1in
+\end{table*}
+
+\begin{table*}[t]
+  \caption{Detailed per-step RL rollout timing breakdown (seconds per parallel batch) for Official Docker versus NodeLite. \textbf{Agent Time}: batched A100 multi-turn generation; \textbf{Env Step}: live sandbox file-read, edit, and test feedback execution; \textbf{Timeouts}: total command/eval timeouts across all training steps; \textbf{Reward Time}: parallel official Mocha/Jest test verification.}
+  \label{tab:rl_breakdown}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Model / Backend} & \textbf{Agent Time (s)} & \textbf{Env Step (s)} & \textbf{Total Timeouts} & \textbf{Reward Time (s)} & \textbf{Train Wall (s)} \\
+    \midrule
+    Qwen2.5-Coder-3B -- Docker ($N{=}64$) & 276.0 & 18.4 & 18 & 31.5 & 4{,}528.6 \\
+    Qwen2.5-Coder-3B -- \textbf{NodeLite} ($N{=}64$) & 239.8 & 19.5 & 19 & \textbf{28.6} & \textbf{4{,}132.4} \\
+    \midrule
+    Qwen2.5-Coder-7B -- Docker ($N{=}32$) & 134.1 & 6.01 & 0 & 10.52 & 1{,}091.7 \\
+    Qwen2.5-Coder-7B -- \textbf{NodeLite} ($N{=}32$) & 130.9 & \textbf{5.85} & 0 & \textbf{10.48} & \textbf{1{,}083.6} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vskip -0.1in
+\end{table*}
+
+Tables~\ref{tab:rl_main} and~\ref{tab:rl_breakdown} (and Figure~\ref{fig:timeline}, top) report end-to-end on-policy GRPO training on 74 verified SWE-smith JS/TS training tasks and 24 disjoint held-out evaluation tasks. Both models learn genuine multi-turn bug-fixing behaviors in live sandboxes: Qwen2.5-Coder-7B rises from 3.1\% resolve rate at Step 1 to 25.0\% at Step 6 under \emph{both} Docker and NodeLite, and NodeLite-trained 7B improves held-out Official Docker Pass@4 from 16.7\% (4/24) to 20.8\% (5/24). Training reward trajectories track Docker closely across both scales ($\text{Reward MD} = +0.010$ for 3B and $+0.028$ for 7B), with matching step-level timeout patterns (19 vs.\ 18 total timeouts on 3B; 0 vs.\ 0 on 7B).
+
+On execution efficiency, NodeLite cuts live parallel environment preparation time by \textbf{2.18$\times$} on 3B ($N{=}64$: 8.32\,s $\rightarrow$ 3.82\,s) and \textbf{2.91$\times$} on 7B ($N{=}32$: 5.61\,s $\rightarrow$ 1.92\,s)---even though NodeLite initializes a fresh \texttt{.git} repository per rollout while Docker images ship pre-initialized \texttt{.git} trees---and lowers 64-way parallel reward verification time by 9.1\% (31.5\,s $\rightarrow$ 28.6\,s). Because single-GPU HuggingFace generation accounts for $\sim$75\% of total wall-clock time in our single-A100 setup, end-to-end rollout wall-clock drops by 12.3\% on 3B (338.6\,s $\rightarrow$ 297.1\,s; total training wall 4{,}528.6\,s $\rightarrow$ 4{,}132.4\,s); with multi-GPU vLLM inference engines where agent generation shrinks by 5--10$\times$, environment preparation savings dominate an even larger fraction of total RL step time.
+
+% -------------------------------------------------------------------------
+\subsection{Exp.\ 3: Concurrency Scalability and Latency Breakdown}
+\label{sec:exp_scalability}
+
+\begin{table*}[t]
+  \caption{Scalability under increasing parallel environment concurrency ($N_{\text{env}} \in \{16, 32, 64, 128, 256\}$) across 4 W30 profiles (\texttt{dayjs}, \texttt{axios}, \texttt{async}, \texttt{pdfkit}) on the 32-core privileged execution server (100\% pass rate at every $N$) and on the unprivileged 64-core GPU host (rootless \texttt{bwrap --overlay} vs.\ Tarball-JS on NVMe).}
+  \label{tab:scalability}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \setlength{\tabcolsep}{4.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llccccc}
+    \toprule
+    \textbf{Framework} & \textbf{Mode / Host} & \textbf{$N_{\text{env}}$} & \textbf{Avg Prep (s)} & \textbf{NM Mount/Unpack (s)} & \textbf{Avg Clean (s)} & \textbf{Batch Wall (s)} \\
+    \midrule
+    Docker (Official) & Privileged (32c) & 16 & 0.52 & -- & 0.20 & 3.73 \\
+    Docker (Official) & Privileged (32c) & 32 & 0.99 & -- & 0.25 & 5.62 \\
+    Docker (Official) & Privileged (32c) & 64 & 3.26 & -- & 0.40 & 11.37 \\
+    Docker (Official) & Privileged (32c) & 128 & 8.61 & -- & 0.41 & 20.28 \\
+    \midrule
+    MiniSandbox-JS (Tarball) & Privileged (32c) & 16 & 3.26 & 3.16 & 10.80 & 19.48 \\
+    MiniSandbox-JS (Tarball) & Privileged (32c) & 32 & 7.37 & 7.18 & 29.17 & 43.88 \\
+    MiniSandbox-JS (Tarball) & Privileged (32c) & 64 & 18.69 & 18.37 & 53.03 & 84.58 \\
+    MiniSandbox-JS (Tarball) & Privileged (32c) & 128 & 54.89 & 54.31 & 85.79 & 174.71 \\
+    \midrule
+    \textbf{NodeLite (OverlayFS)} & Privileged (32c) & 16 & \textbf{0.11} & \textbf{0.002} & \textbf{0.03} & \textbf{3.15} \\
+    \textbf{NodeLite (OverlayFS)} & Privileged (32c) & 32 & \textbf{0.53} & \textbf{0.004} & \textbf{0.08} & \textbf{4.65} \\
+    \textbf{NodeLite (OverlayFS)} & Privileged (32c) & 64 & \textbf{0.53} & \textbf{0.008} & \textbf{0.11} & \textbf{8.11} \\
+    \textbf{NodeLite (OverlayFS)} & Privileged (32c) & 128 & \textbf{1.68} & \textbf{0.052} & \textbf{1.85} & \textbf{16.46} \\
+    \midrule
+    MiniSandbox-JS (Tarball) & Rootless (64c NVMe) & 64 / 128 / 256 & 41.3 / 114.1 / Fail & 36.6 / 105.7 / Fail & 113.4 / 373.2 / Fail & 188.4 / 591.5 / Fail$^\dagger$ \\
+    \textbf{NodeLite (Rootless \texttt{bwrap})} & Unprivileged (64c) & 64 / 128 / 256 & \textbf{8.42 / 17.0 / 27.7} & \textbf{2.68 / 7.57 / --} & \textbf{0.22 / 0.41 / 0.62} & \textbf{15.2 / 28.1 / 48.3} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vspace{-0.1em}
+  \raggedright\scriptsize $^\dagger$At $N{=}256$ on 64c NVMe, MiniSandbox-JS failed after 1{,}531.7\,s with \texttt{[Errno 24] Too many open files}; on 1M-inode \texttt{tmpfs}, it failed at $N{=}32$ (\texttt{ENOSPC}).
+  \vskip -0.1in
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_timeline.pdf}
+  \caption{Top: Live on-policy GRPO training reward trajectories for Qwen2.5-Coder-3B ($N{=}64$) and 7B ($N{=}32$) comparing Docker vs.\ NodeLite. Bottom: Real W30 cold-start CoW Gantt timeline (Repeat 3) showing $k{=}2$ background native view builds overlapping foreground test execution (438.1\,s $\rightarrow$ 277.5\,s, 1.58$\times$ speedup).}
+  \label{fig:timeline}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_breakdown.pdf}
+  \caption{Left: Batch wall-clock scaling (log scale) across $N_{\text{env}} \in \{16, 32, 64, 128\}$ on 32 cores (plus 64-core rootless \texttt{bwrap}). Right: Per-rollout non-test lifecycle overhead breakdown at $N_{\text{env}}{=}64$, showing \texttt{node\_modules} decompression (18.37\,s) and recursive deletion (53.03\,s) dominating MiniSandbox-JS while collapsing to 0.008\,s mount + 0.11\,s cleanup under NodeLite OverlayFS.}
+  \label{fig:breakdown}
+\end{figure*}
+
+Table~\ref{tab:scalability} and Figure~\ref{fig:breakdown} expose the central systems insight of NodeLite. Unlike Python virtual environments, JS/TS \texttt{node\_modules} trees (18{,}328--39{,}762 files per repo across the 4 benchmarked profiles) cause tarball-based MiniSandbox-JS to collapse even at $N_{\text{env}}{=}16$ (19.48\,s wall vs.\ 3.73\,s Docker and 3.15\,s NodeLite). At $N_{\text{env}}{=}64$ on 32 cores, \texttt{node\_modules} unpacking consumes 18.37\,s (98.3\% of MiniSandbox-JS's 18.69\,s prep) and recursive teardown adds another 53.03\,s (84.58\,s batch wall). By contrast, NodeLite mounts immutable prepared views via kernel OverlayFS in \textbf{8\,ms} (0.53\,s total prep: \textbf{6.15$\times$} faster than Docker's 3.26\,s and \textbf{35.3$\times$} faster than MiniSandbox-JS) and tears down private upperdirs in \textbf{0.11\,s} (\textbf{482$\times$} faster cleanup, \textbf{10.4$\times$} faster batch wall at 8.11\,s). At $N_{\text{env}}{=}128$, NodeLite maintains 1.68\,s prep (5.13$\times$ faster than Docker, 32.7$\times$ faster than MiniSandbox-JS) and 16.46\,s batch wall (10.6$\times$ faster than MiniSandbox-JS's 174.71\,s).
+
+On the unprivileged 64-core GPU host, \textbf{rootless \texttt{bwrap --overlay}} completes all $N \in \{16, 32, 64, 128, 256\}$ batches with 100\% pass rates: 15.20\,s at $N{=}64$ (\textbf{12.4$\times$} faster than Tarball-JS's 188.40\,s), 28.14\,s at $N{=}128$ (\textbf{21.0$\times$} faster than 591.52\,s; cleanup 0.41\,s vs.\ 373.20\,s, \textbf{901$\times$} faster), and 48.34\,s at $N{=}256$ (256/256 OK), whereas Tarball-JS fails at $N{=}256$ after 1{,}531.7\,s due to file-descriptor exhaustion (\texttt{EMFILE}) and fails on 1M-inode \texttt{tmpfs} as early as $N{=}32$ (\texttt{ENOSPC}).
+
+% -------------------------------------------------------------------------
+\subsection{Exp.\ 4: Pipelined Preparation and Design Ablations}
+\label{sec:exp_ablation}
+
+\begin{table*}[t]
+  \caption{Controlled cold-start ablations on JS/TS task queues (strict empty cache, empty view store, live upstream package downloads). Panel A1a evaluates CoW OverlayFS on 32 cores (3 paired repeats, 30/30 cross-batch consistent); Panel A1b compares CTDP provider variants under identical fresh-state W30 rules; Panel A2 scales to 90-task queues across 3 arrival seeds (plus warm-view parity); Panels B1--B2 ablate Resource Graph (RG), CostDB dispatch, and tight-cache ordering.}
+  \label{tab:ablation}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \setlength{\tabcolsep}{4.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrr}
+    \toprule
+    \textbf{Panel / Experiment} & \textbf{Method} & \textbf{Global Prep (s)} & \textbf{Online (s)} & \textbf{Full Wall (s)} & \textbf{TTFE (s)} & \textbf{Speedup vs.\ Base} \\
+    \midrule
+    \multirow{2}{*}{\shortstack[l]{\textbf{A1a: Cold FIFO CoW}\\(W30, 32c, 3 repeats)}}
+      & P0-R (Native On-Demand + CoW View) & 0.0 & 437.2 & 437.2 & 25.2 & 1.00$\times$ \\
+      & \textbf{P2-R (NodeLite Pipelined + CoW)} & 0.0 & \textbf{277.5} & \textbf{277.5} & \textbf{25.2} & \textbf{1.58$\times$} \\
+    \midrule
+    \multirow{6}{*}{\shortstack[l]{\textbf{A1b: Provider Ablation}\\(W30 Fresh-State FIFO)}}
+      & P0-R (Native On-Demand + View) & 0.0 & 358.8 & 358.8 & 20.4 & 1.00$\times$ \\
+      & \textbf{P2-R (NodeLite Pipelined $k{=}2$)} & 0.0 & \textbf{246.9} & \textbf{246.9} & 22.8 & \textbf{1.45$\times$} \\
+      & P3-R (CTDP Eager Barrier + View) & 326.7 & 253.8 & 580.5 & 136.4 & 0.62$\times$ \\
+      & P6 (CTDP Eager Barrier + Pipeline) & 309.7 & 239.5 & 549.2 & \textbf{19.7} & 0.65$\times$ \\
+      & P7 (CTDP Per-Profile Prefetch) & 25.2 & 359.0 & 384.2 & 45.3 & 0.93$\times$ \\
+      & P8 (CTDP One-Pass Caching Proxy) & 0.0 & 251.6 & 251.6 & 30.1 & 1.43$\times$ \\
+    \midrule
+    \multirow{4}{*}{\shortstack[l]{\textbf{A2: Scaled Multi-Seed}\\(90 tasks $\times$ 3 seeds, 32c)}}
+      & P0-R (Cold On-Demand + CoW) & 0.0 & 679.6 & 679.6 & 10.0 & 1.00$\times$ \\
+      & \textbf{P2-R (Cold Pipelined + CoW)} & 0.0 & \textbf{497.0} & \textbf{497.0} & \textbf{9.7} & \textbf{1.37$\times$} \\
+      & Docker (Warm Pre-Pulled Images)$^\ddagger$ & 0.0 & 383.6 & 383.6 & 0.24 & 1.00$\times$ (warm) \\
+      & \textbf{NodeLite (Warm Prepared Views)} & 0.0 & \textbf{367.0} & \textbf{367.0} & \textbf{0.02} & \textbf{1.05$\times$} (warm) \\
+    \midrule
+    \multirow{3}{*}{\shortstack[l]{\textbf{B1: RG \& CostDB on P2}\\(W30 FIFO, 3-rep med.)}}
+      & J1: NodeLite P2 (First-Need BG) & 0.0 & 275.5 & 275.5 & \textbf{19.4} & 1.00$\times$ \\
+      & J2: P2 + Resource Graph (Sub-root) & 0.0 & 278.2 & 278.2 & 20.0 & 0.99$\times$ \\
+      & J3: P2 + CostDB BG Dispatch & 0.0 & 274.4 & 274.4 & 19.6 & 1.00$\times$ \\
+    \midrule
+    \multirow{3}{*}{\shortstack[l]{\textbf{B2: Tight Cache Ordering}\\(Cap.\ $= 2$, Reorderable)}}
+      & C0: FIFO (Cap.\ $= 2$) & 0.0 & 540.0 & 540.0 & -- & 1.00$\times$ \\
+      & \textbf{C3: Same-Profile First (1-bit)} & 0.0 & \textbf{270.4} & \textbf{270.4} & -- & \textbf{2.00$\times$} \\
+      & C4: CostDB Transition Scheduler & 0.0 & 277.3 & 277.3 & -- & 1.95$\times$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vspace{-0.1em}
+  \raggedright\scriptsize $^\ddagger$Docker Warm excludes $\sim$1{,}020\,s cold image pull for the 8 W30 images; NodeLite Warm starts from its 3.01\,GB prepared views.
+  \vskip -0.1in
+\end{table*}
+
+Table~\ref{tab:ablation} distills four design insights obtained under strict cold-start variable control (empty caches, empty view stores, live upstream registry downloads):
+\begin{enumerate}
+  \item \textbf{Pipelined native view preparation (P2-R) delivers consistent speedups:} Under CoW OverlayFS on 32 cores (Panel A1a, Figure~\ref{fig:timeline} bottom), overlapping $k{=}2$ background native builders cuts full W30 batch wall-clock from a median of 437.2\,s to \textbf{277.5\,s} (\textbf{1.58$\times$}, saving 160.6\,s across 3 paired repeats: 1.56$\times$, 1.59$\times$, 1.58$\times$; mean \texttt{node\_modules} mount 1.95\,ms, 30/30 cross-batch consistent). Across 90-task multi-seed queues (Panel A2), P2-R maintains a \textbf{1.37$\times$} speedup over P0-R (679.6\,s $\rightarrow$ 497.0\,s), while warm prepared views beat warm pre-pulled Docker even sequentially (367.0\,s vs.\ 383.6\,s, with 12$\times$ lower TTFE: 0.02\,s vs.\ 0.24\,s).
+  \item \textbf{Why CTDP/CAS prefetchers fail to beat native one-pass P2:} An eager global CAS barrier (P3-R/P6) incurs 309.7--326.7\,s upfront cost that dwarfs marginal online savings (0.62$\times$--0.65$\times$ full speedup). Per-profile prefetching (P7) shrinks the barrier to 25.2\,s but still performs two materialization passes (384.2\,s). Collapsing download and installation into a one-pass caching proxy (P8) nearly matches P2-R (251.6\,s vs.\ 246.9\,s), but modest cross-PM tarball overlap across distinct repos cannot offset proxy overhead.
+  \item \textbf{Sub-profile Resource Graph and CostDB background dispatch show null gains on distinct-repo suites:} Across all 64 SWE-smith JS/TS profiles, every profile belongs to a distinct repository with zero shared sub-root keys, yielding 0 cross-profile root hits in J2 (278.2\,s vs.\ 275.5\,s, 0.99$\times$). Similarly, CostDB background re-dispatching (J3: 274.4\,s, median delta $-$0.56\,s vs.\ J1) cannot shorten critical-path waits dominated by slow multi-root builds.
+  \item \textbf{Simple locality dominates under tight cache budgets:} When view cache capacity is smaller than the active profile set and foreground reordering is permitted (Panel B2, Cap.\ $=2$), a 1-bit \emph{same-profile-first} rule cuts cold installs from 24 to 8 (\textbf{2.00$\times$} over FIFO: 540.0\,s $\rightarrow$ 270.4\,s), outperforming a full transition-cost scheduler (C4: 277.3\,s, 1.95$\times$).
+\end{enumerate}
+
+% -------------------------------------------------------------------------
+\subsection{Exp.\ 5: Evaluation Fidelity and Isolation Verification}
+\label{sec:exp_fidelity}
+
+\begin{table}[t]
+  \caption{Evaluation agreement between Official Docker (\textbf{Verify-c}) and NodeLite (\textbf{Verify-n}) on 65 unique real LLM-generated patches from Exp.\ 2 and 240 paired buggy/golden SWE-smith task audits across all 8 W30 repos, plus 5-case write-isolation verification. \textbf{TN}: passed in Docker only; \textbf{FP}: passed in NodeLite only; \textbf{Exc.}: unexplained discrepancies.}
+  \label{tab:eval_agreement}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lrccccc}
+    \toprule
+    \textbf{Audit Set} & \textbf{N} & \textbf{Verify-c} & \textbf{Verify-n} & \textbf{TN} & \textbf{FP} & \textbf{Exc.} \\
+    \midrule
+    Qwen2.5-Coder-3B Patches & 42 & 7.1\% (3) & 7.1\% (3) & 0 & 0 & \textbf{0} \\
+    Qwen2.5-Coder-7B Patches & 23 & 30.4\% (7) & 30.4\% (7) & 0 & 0 & \textbf{0} \\
+    W30 Buggy+Golden Audit & 240 & 47.9\% (115) & 46.3\% (111) & 4$^\star$ & 0 & \textbf{0} \\
+    \midrule
+    \multicolumn{7}{l}{\footnotesize \textbf{Isolation Suite (5/5 PASS):} CoW \texttt{node\_modules} write isolation (both} \\
+    \multicolumn{7}{l}{\footnotesize kernel \texttt{overlay} \& rootless \texttt{bwrap}; hardlink \texttt{cp -al} fails), single-flight,} \\
+    \multicolumn{7}{l}{\footnotesize lockfile/manifest invalidation, and failed-build clean retry.} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+  \vspace{-0.1em}
+  \raggedright\scriptsize $^\star$All 4 root-caused (Appendix~\ref{app:special_cases}): 3 \texttt{axios} Node minor \texttt{fetch/Blob} mismatches + 1 \texttt{dayjs} \texttt{TZ=UTC} DST test; 6/8 repos achieved 100.0\% (180/180).
+  \vskip -0.1in
+\end{table}
+
+Table~\ref{tab:eval_agreement} verifies evaluation parity between Official Docker and NodeLite. Across all 65 unique real LLM-generated patches produced by Qwen2.5-Coder-3B (42 patches) and 7B (23 patches), NodeLite achieves \textbf{100.0\% exact verdict agreement} (\texttt{TN=0}, \texttt{FP=0}, \texttt{Exc=0}). Across the broader 240-evaluation buggy/golden audit spanning all 8 W30 repositories (including multi-root \texttt{audiobookshelf}, Yarn Classic \texttt{redux-saga}, and Yarn Berry \texttt{emotion}/\texttt{pdfkit}), NodeLite achieves 100.0\% agreement on 6/8 repositories (180/180), \textbf{0 false positives}, and \textbf{0 unexplained discrepancies}---the 4 root-caused differences (3 \texttt{axios} Node minor \texttt{fetch/Blob} API checks and 1 \texttt{dayjs} \texttt{TZ=UTC} DST check) are itemized in Appendix~\ref{app:special_cases}. Finally, our 5-case isolation suite passes 5/5 under both privileged OverlayFS and rootless \texttt{bwrap --overlay}, while empirically confirming that mutating a real dependency file (\texttt{@ampproject/remapping} \texttt{remapping.umd.js}) under legacy hardlink attachment (\texttt{cp -al}) immediately contaminates subsequent rollouts.
+
+% =========================================================================
+\section{Discussion and Limitations}
+\label{sec:limitations}
+% =========================================================================
+
+\paragraph{When to Fall Back to Containers.}
+Like SWE-MiniSandbox, NodeLite targets repositories whose execution depends on Node runtimes, package managers, compilers, and filesystem/process isolation. Repositories requiring custom kernel modules, privileged system daemons (e.g., full PostgreSQL/MongoDB/Redis clusters with non-isolated ports), or GUI/browser stacks (e.g., Chromium/Electron without network namespaces) can selectively fall back to containers in a hybrid deployment. Additionally, our Exp.\ 5 forensic audit highlights the importance of matching exact container Node minor versions and setting \texttt{TZ=UTC} inside sandboxed environments.
+
+\paragraph{Conditions Where Sub-Profile Reuse or Cost Scheduling Matter.}
+Our ablation in Table~\ref{tab:ablation} reflects SWE-smith's single-commit-per-repository distribution. In monorepo continuous-integration or multi-commit repository benchmarks (e.g., SWE-PolyBench where many tasks share identical sub-package lockfiles across commits), sub-profile Resource Graph reuse and state-aware CostDB scheduling remain promising directions for future multi-commit evaluation.
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =========================================================================
+
+We presented \textbf{NodeLite}, a container-free execution and environment preparation framework for scaling JS/TS software engineering agent RL. By combining immutable multi-root prepared views, Copy-on-Write OverlayFS sandboxing (including rootless \texttt{bwrap} execution for shared GPU clusters), and one-pass pipelined native preparation, NodeLite resolves both the \texttt{node\_modules} small-file I/O cliff of tarball-based sandboxes and the storage, startup, and privilege barriers of Docker. Across all 64 SWE-smith JS/TS repositories and end-to-end on-policy GRPO RL training, NodeLite cuts storage by 2.15$\times$, speeds up concurrent environment setup by 6.15$\times$ over Docker and 35.3$\times$ over tarball sandboxes, accelerates cold-start FIFO batches by up to 1.58$\times$, and preserves 100\% real-patch evaluation fidelity and verified write isolation.
+
+% =========================================================================
+\section*{AI Use Statement}
+% =========================================================================
+Large language models (LLMs) were used to assist with code prototyping, experimental harness scripting, and manuscript editing/polishing. All experimental designs, system implementations, quantitative measurements, and scientific claims were verified against raw execution logs and are the sole responsibility of the authors.
+
+% =========================================================================
+\section*{Impact Statement}
+% =========================================================================
+This paper presents systems infrastructure whose goal is to make reinforcement learning for JavaScript/TypeScript software engineering agents more resource-efficient and accessible to academic laboratories lacking dedicated container orchestration clusters. Lowering storage and compute overheads can reduce energy consumption during RL training. As with any code-execution infrastructure, isolating untrusted model-generated code remains essential; NodeLite enforces filesystem and process isolation and recommends container fallback for workloads requiring stringent kernel-level security boundaries.
+
+\bibliography{nodelite}
+\bibliographystyle{icml2027}
+
+% =========================================================================
+% APPENDIX
+% =========================================================================
+\newpage
+\appendix
+\onecolumn
+
+\section{RL Training Hyperparameters and Infrastructure Details}
+\label{app:rl_details}
+
+\begin{table}[ht]
+  \caption{Verified on-policy GRPO RL training hyperparameters and decoupled execution server settings used in Exp.\ 2.}
+  \label{tab:rl_hparams}
+  \vskip 0.1in
+  \begin{center}
+  \begin{small}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Measured Setting} \\
+    \midrule
+    Base Models & Qwen2.5-Coder-3B-Instruct, Qwen2.5-Coder-7B-Instruct (bf16, SDPA) \\
+    Adapter & LoRA ($r{=}32$, $\alpha{=}64$, all attention + MLP projections) \\
+    RL Algorithm & On-policy GRPO (clip $\epsilon{=}0.2$, Schulman KL $\beta{=}0.02$, AdamW) \\
+    Learning Rate / Seed & $2\times 10^{-5}$ (3B), $1\times 10^{-5}$ (7B), fixed seed 2027 \\
+    Parallel Rollouts / Steps & 3B: $8 \times 8 = 64$ envs $\times$ 12 steps (768 trajs); 7B: $4 \times 8 = 32$ envs $\times$ 6 steps (192 trajs) \\
+    Dataset Split & 98 dual-verified SWE-smith JS/TS tasks (74 train, 24 disjoint held-out eval) \\
+    Interaction / Reward & Max 2 turns, 448 new tokens/turn; verifiable Mocha/Jest reward ($1.0$ resolve, $0.15$ valid edit) \\
+    GPU Trainer / Execution Server & NVIDIA A100-SXM4-80GB $\leftrightarrow$ 32-vCPU Xeon Gold 6266C, 62\,GiB RAM, 2\,TB XFS (\texttt{reflink=1}), HTTP/443 (46\,ms RTT) \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \end{small}
+  \end{center}
+\end{table}
+
+\section{Isolation Suite and Special-Case Audit Log}
+\label{app:special_cases}
+
+To ensure strict reproducibility and transparent reporting (following SWE-MiniSandbox Appendix~A.2), we audit two classes of correctness evidence:
+\begin{enumerate}
+  \item \textbf{Five-case isolation and cache-coherence suite (5/5 PASS):}
+  (i) \emph{In-place \texttt{node\_modules} write isolation}: rollout $A$ appends a sentinel mutation to \texttt{node\_modules/@ampproject/remapping/dist/remapping.umd.js} inside \texttt{dayjs}; under both privileged OverlayFS and rootless \texttt{bwrap --overlay}, rollout $A$ sees the mutated SHA-256 while the immutable prepared view and rollout $B$ preserve the exact original SHA-256, whereas legacy hardlink attachment (\texttt{cp -al}) is empirically confirmed contaminated (\texttt{legacy\_hardlink\_contaminated=True});
+  (ii) \emph{Lockfile change invalidation}: modifying \texttt{package-lock.json} alters $\kappa(p)$ and triggers a fresh build;
+  (iii) \emph{Manifest change invalidation}: modifying \texttt{package.json} alters $\kappa(p)$;
+  (iv) \emph{Single-flight publication}: two concurrent workers requesting the same key trigger \texttt{builds=1};
+  (v) \emph{Failed-build clean retry}: injecting a failing install command leaves zero partial ready artifacts and succeeds cleanly on subsequent retry.
+  \item \textbf{Special-case and reference-drift catalog (0 unexplained discrepancies):}
+  Across 240 paired buggy/golden evaluations in Exp.\ 5, 6/8 repositories (\texttt{async}, \texttt{audiobookshelf}, \texttt{emotion}, \texttt{pdfkit}, \texttt{redux-saga}, \texttt{ws}) achieved 100.0\% agreement (180/180, with identical exception counts where heuristic test-file matching found no tests: 32 Docker vs.\ 32 NodeLite). All 4 verdict differences are fully explained:
+  (a) 3 \texttt{axios} golden cases (\texttt{t563ha17}, \texttt{swxldldq}, \texttt{d9wp7rb3}) failed \texttt{nodejs Blob}/\texttt{fetch} assertions under Node 18.20.8 while passing in the official \texttt{axios} container shipping a newer Node build;
+  (b) 1 \texttt{dayjs} buggy case (\texttt{yuewbuu5}, \texttt{Add Time days (DST)}) failed as expected under NodeLite's local timezone while passing under Docker's \texttt{TZ=UTC} (no DST transitions);
+  (c) in W30 reference tracking, one \texttt{axios} proxy task (\texttt{mjf5cz7g}) drifted from 102 failures in an offline precheck snapshot to 14 failures under live network conditions across 6/6 independent repeats (30/30 cross-batch consistent).
+\end{enumerate}
+
+\section{Action-Level Equivalence Case Studies}
+\label{app:case_studies}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_case_study.pdf}
+  \caption{Side-by-side raw terminal transcripts comparing Official Docker (left) versus NodeLite OverlayFS (right) across three representative JS/TS repositories (\texttt{dayjs} Jest, \texttt{axios} Mocha, and \texttt{pdfkit} Yarn Berry Jest), demonstrating identical exit codes, assertion counts, and execution outputs.}
+  \label{fig:case_study}
+\end{figure}
+
+\end{document}
