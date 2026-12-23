@@ -1,5 +1,7 @@
 # NodeLite Experiments (ICML 2027)
 
+**[中文实验报告 · NodeLite 能把训练 AI 的 GPU 费用省下来吗？](report.md)**　2026 年 12 月 23 日更新　[逐次训练数据](docs/reports/2026-12-23-training.csv)
+
 Complete experimental codebase, raw JSON measurements, execution logs, verified datasets/patches, vector PDF figures, and compiled ICML 2027 paper for **NodeLite: Container-Free Copy-on-Write Sandboxing and Pipelined Environment Preparation for JS/TS Software Engineering Agent RL**.
 
 ## Repository Structure
